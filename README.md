@@ -48,18 +48,6 @@ Foram aplicadas práticas utilizadas no mercado, como definição de regras de n
 4. Manipula os orçamentos (edição, atualização de status, aprovação/reprovação)
 5. Acompanha o andamento dos pedidos
 
-
-
-<hr>
-<br>
-
-## 🌐 Demonstração
-
-👉 Acesse o sistema:
-http://orcamentobrasil.com.br
-
-
-
 <hr>
 <br>
 
@@ -87,11 +75,8 @@ http://orcamentobrasil.com.br
 * VPS (Hostinger)
 * Nginx
 
-
 <hr>
 <br>
-
-## 📡 Endpoints
 
 ## 📡 Endpoints
 
@@ -159,65 +144,17 @@ http://orcamentobrasil.com.br
 <hr>
 <br>
 
-## 🚀 Rodando o projeto
 
-### 🔧 Backend
+## 🌐 Demonstração
 
-```bash
-git clone https://github.com/seu-usuario/seu-repo
-cd backend
-mvn clean install
-```
-
-Configurar variáveis de ambiente:
-
-```bash
-DB_URL=jdbc:postgresql://localhost:5432/orcamento
-DB_USERNAME=postgres
-DB_PASSWORD=senha
-JWT_SECRET=sua_chave
-JWT_EXPIRATION=600000
-```
-
-Rodar:
-
-```bash
-java -jar target/app.jar
-```
-
----
-
-### 🎨 Frontend
-
-```bash
-cd frontend
-npm install
-ng serve
-```
-
----
-
-### 🐳 Docker
-
-```bash
-docker-compose up --build
-```
-
-<hr>
-<br>
-
-## 🔮 Melhorias futuras
-
-* Geração de PDF de orçamentos
-* Dashboard com métricas
-* Controle de usuários
-* Upload de arquivos
-* CI/CD pipeline
+👉 Acesse o sistema:
+http://orcamentobrasil.com.br
 
 
 <hr>
 <br>
+
 
 ## 📄 Licença
 
-MIT
+[MIT](./LICENSE)
