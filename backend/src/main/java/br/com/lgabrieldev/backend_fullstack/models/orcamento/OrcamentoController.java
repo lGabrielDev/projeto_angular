@@ -3,7 +3,6 @@ package br.com.lgabrieldev.backend_fullstack.models.orcamento;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -18,8 +17,6 @@ import br.com.lgabrieldev.backend_fullstack.models.orcamento.DTOs.NovoStatusMoti
 import br.com.lgabrieldev.backend_fullstack.models.orcamento.DTOs.OrcamentoFrontEndDto;
 import br.com.lgabrieldev.backend_fullstack.models.orcamento.DTOs.OrcamentoFullDto;
 import jakarta.validation.Valid;
-
-
 
 @RestController
 @RequestMapping("/orcamentos")
