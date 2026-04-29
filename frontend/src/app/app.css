@@ -1,0 +1,21 @@
+:host {
+   display: block;
+   height: 100%;
+
+   display: flex;
+   align-items: center;
+   justify-content: center;
+
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 1800px) {
+   :host {
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+
+   }
+}

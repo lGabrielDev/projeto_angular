@@ -1,0 +1,15 @@
+services:
+  service-marcenaria-frontend:
+    image: lgabrieldev/frontend-marcenaria:1.0
+    container_name: container_marcenaria-frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks:
+      - minha-rede-insana
+
+networks:
+  minha-rede-insana:
+    external: true

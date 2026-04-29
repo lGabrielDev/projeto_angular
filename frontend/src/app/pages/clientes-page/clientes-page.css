@@ -1,0 +1,497 @@
+:host {
+   display: flex;
+   flex: 1;
+   min-height: 0;
+   gap: 24px;
+
+}
+
+.wrapper {
+   display: flex;
+   gap: 24px;
+   flex: 1;
+   position: relative;
+   min-height: 0;
+}
+
+.esquerda {
+   flex: 1;
+   min-width: 0;
+   min-height: 0;
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+}
+
+.container_cards {
+   flex: 1;
+   min-width: 0;
+   min-height: 0;
+   flex-wrap: wrap;
+   display: flex;
+   align-content: flex-start;
+   gap: 24px;
+   padding-top: 6px;
+   
+
+   
+   .card_cliente {
+      animation: var(--animacao1);
+      flex: 0 0 calc((100% - 48px) / 3);
+      height: calc((100% - 72px) / 4);
+      min-height: calc((100% - 72px) / 4);
+      max-height: calc((100% - 72px) / 4);
+
+      background: var(--card);
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--borda3);
+      transition: all 0.2s ease-in-out;
+      cursor: pointer;
+      position: relative;
+
+
+      &:hover {
+         transform: translateY(-4px);
+         border-color: var(--purple2);
+         box-shadow: var(--shadow-md);
+
+      }
+
+      i.pendente {
+         position: absolute;
+         bottom: -6px;
+         left: 11px;
+         background: transparent;
+         color: var(--red2);
+      }
+
+      .pontinhos {
+         position: absolute;
+         top: 1px;
+         right: 10px;
+      }
+
+      .perfil {
+         display: flex;
+         gap: 14px;
+         align-items: flex-start;
+         height: 100%;
+
+         .cliente_id_imagem {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            position: relative;
+
+            img {
+               width: 48px;
+               height: 48px;
+               border-radius: 50%;
+               object-fit: cover;
+               background: var(--grey1);
+               border: 3px solid var(--borda1);
+               box-shadow: var(--shadow-sm);
+            }
+
+            .cliente_id {
+               font-size: 13px;
+               font-weight: 500;
+            }
+
+         }
+
+         .info {
+            min-height: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+
+            word-break: break-all;
+            overflow-wrap: break-word;
+
+            .topo {
+
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+
+               .nome {
+                  font-weight: 700;
+                  font-size: 15px;
+                  line-height: 1.25;
+                  color: var(--font-primary);
+               }
+
+            }
+
+            .email_telefone {
+               display: flex;
+               flex-direction: column;
+               gap: 4px;
+               flex: 1;
+               justify-content: center;
+
+               .detalhe {
+                  font-size: 12px;
+                  line-height: 1.3;
+                  color: #777;
+                  margin: 0;
+                  color: var(--font-secondary);
+                  font-weight: 500;
+               }
+            }
+         }
+
+      }
+
+      .conteudo_tres_pontinhos {
+         position: absolute;
+         top: 45px;
+         right: 15px;
+         min-width: auto;
+         width: max-content;
+         flex-direction: row;
+         align-items: center;
+         gap: 8px;
+         padding: 8px;
+
+         .opcoes1,
+         .opcoes2 {
+            display: flex;
+            width: auto;
+            gap: 8px;
+         }
+
+         hr {
+            display: none;
+         }
+      }
+
+   }
+
+}
+
+aside {
+   background-color: var(--card);
+   display: flex;
+
+   width: 380px;
+   min-width: 380px;
+   max-width: 380px;
+   padding: 16px;
+   height: 100%;
+   animation: var(--animacao1);
+
+   .content {
+
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+
+      overflow-x: hidden;
+
+      .pontinhos_aside {
+         position: absolute;
+         top: 5px;
+         right: -4px;
+
+      }
+
+      .conteudo_tres_pontinhos_aside {
+         position: absolute;
+         top: 42px;
+         right: 0;
+
+         min-width: auto;
+         width: max-content;
+         flex-direction: row;
+         align-items: center;
+         gap: 8px;
+         padding: 8px;
+      }
+
+      .conteudo_tres_pontinhos_aside::before {
+         right: 10px;
+      }
+
+      /*  cabecalho com fotinha */
+      .perfil_detalhe {
+
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         text-align: center;
+         gap: 5px;
+
+         .avatar_grande {
+
+            img {
+               width: 90px;
+               height: 90px;
+               border-radius: 50%;
+               border: 4px solid var(--borda1);
+               box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+
+            }
+
+         }
+
+         .nome_status {
+
+            height: 50px;
+            line-height: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            width: 100%;
+            min-width: 0;
+
+            .pendente {
+
+               position: absolute;
+               top: 40px;
+               left: 0;
+               background-color: transparent;
+               color: var(--red2);
+
+            }
+
+            .cliente_id {
+               position: absolute;
+               top: 0;
+               left: 0;
+               color: var(--font-secondary);
+               font-weight: 500;
+            }
+
+         }
+
+         h2 {
+            overflow-wrap: break-word;
+            word-break: break-word;
+
+            font-size: 20px;
+            margin: 0;
+            color: var(--font-primary);
+         }
+
+         hr {
+            border: 1px solid var(--borda2);
+            width: 100%;
+         }
+
+      }
+
+      .pessoais-endereco {
+
+         margin-top: 16px;
+         flex: 1;
+         display: flex;
+         flex-direction: column;
+         gap: 20px;
+
+         /* dados pessoais e endereco*/
+         .grupo_info {
+
+            overflow: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+
+            h3 {
+
+               font-size: 14px;
+               text-transform: uppercase;
+               color: #aaa;
+               letter-spacing: 1px;
+               display: flex;
+               align-items: center;
+               gap: 8px;
+               margin-bottom: 8px;
+
+               i {
+                  color: var(--purple2);
+               }
+            }
+
+            .item_info {
+
+               height: 60px;
+               /* Ajuste esse valor para caber exatamente duas linhas se quiser */
+               display: flex;
+               flex-direction: column;
+               justify-content: flex-start;
+
+               label {
+                  display: block;
+                  font-size: 12px;
+                  color: #999;
+                  margin-bottom: 4px;
+               }
+
+               p {
+                  color: var(--font-primary);
+
+                  font-size: 15px;
+                  line-height: 1.2;
+                  /* Define uma altura de linha constante */
+                  height: 36px;
+                  /* Espaço exato para 2 linhas (1.2 * 15px * 2) */
+                  overflow: hidden;
+                  /* Garante que uma 3ª linha não empurre o layout */
+
+                  /* Suas outras propriedades permanecem: */
+                  inline-size: 100%;
+                  overflow-wrap: break-word;
+
+                  font-weight: 500;
+               }
+
+            }
+
+            .nome_completo,
+            .email,
+            .rua_numero_casa {
+               height: 60px;
+            }
+
+         }
+
+      }
+
+      /* nao esta aparecendo por enquanto....... Estou pensando na melhor forma de usar esses dados */
+      .resumo_financeiro {
+
+         display: flex;
+         gap: 12px;
+         margin-top: 8px;
+
+         .card_resumo {
+
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            background: var(--grey1);
+            transition: transform 0.2s;
+
+            &:hover {
+               transform: translateY(-2px);
+            }
+
+            .icon_titulo {
+               display: flex;
+               align-items: center;
+               gap: 8px;
+               color: #888;
+
+               i {
+                  font-size: 14px;
+               }
+
+               label {
+                  font-size: 11px;
+                  text-transform: uppercase;
+                  font-weight: 600;
+                  cursor: pointer;
+               }
+            }
+
+            span {
+               font-size: 15px;
+               font-weight: 700;
+               color: #333;
+            }
+
+         }
+      }
+
+      .acoes_aside {
+
+         display: flex;
+         flex-direction: column;
+         gap: 12px;
+
+         button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            
+
+         }
+
+      }
+
+   }
+}
+
+
+.alerta_clientes {
+   z-index: 1;
+   position: absolute;
+   top: 18px;
+   right: 428px;
+   width: 380px;
+   display: flex;
+   justify-content: center;
+
+   span {
+      text-align: center !important;
+   }
+}
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 1800px) {
+  
+
+   .wrapper {
+      flex-direction: column;
+      height: auto;
+
+   }
+
+   .esquerda {
+      width: 100%;
+   }
+
+   .container_cards {
+      flex-direction: column;
+       padding-right: 0;
+
+      .card_cliente {
+
+         flex: none;
+         width: 100%;
+         min-width: 100%;
+         max-width: 100%;
+         height: auto;
+         min-height: 80px;
+         max-height: none;
+      }
+   }
+
+   .alerta_clientes {
+      position: static;
+      width: 100%;
+   }
+
+  
+
+
+
+
+
+}

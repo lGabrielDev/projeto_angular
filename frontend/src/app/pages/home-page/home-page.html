@@ -1,0 +1,173 @@
+<!-- conteudo principal -->
+<div class="cabecalho_conteudo">
+
+   <app-cabecalho-component></app-cabecalho-component>
+
+   <div class="conteudo">
+      <div class="tres_cards">
+         <div class="section card">
+            <p class="title">Orçamentos criados</p>
+            <p class="valor_porcentagem">
+               <span class="valor">0000</span>
+               <span class="porcentagem">+45%</span>
+            </p>
+         </div>
+
+         <div class="section card">
+            <p class="title">Orçamentos Fechados</p>
+            <p class="valor_porcentagem">
+               <span class="valor">0000</span>
+               <span class="porcentagem">+45%</span>
+            </p>
+         </div>
+
+         <div class="section card">
+            <p class="title">Vendas nesse mês</p>
+            <p class="valor_porcentagem">
+               <span class="valor">R$ 0000</span>
+               <span class="porcentagem">+45%</span>
+            </p>
+         </div>
+
+      </div>
+
+      <div class="um_card section">
+
+         <p class="title">Orçamentos enviados essa semana</p>
+
+         <div class="grafico">
+            <canvas baseChart [type]="'line'" [data]="dadosGrafico3" [options]="configsGrafico3">
+            </canvas>
+         </div>
+
+
+
+      </div>
+
+      <div class="dois_cards">
+
+
+
+         <div class="card section">
+
+            <p class="title">Informações 2</p>
+
+            <div class="grafico">
+               <canvas baseChart [type]="'bar'" [data]="dadosGrafico1" [options]="configsGrafico1">
+               </canvas>
+            </div>
+
+         </div>
+
+
+         <div class="card section">
+            <p class="title">Informações 3</p>
+
+            <div class="grafico">
+               <canvas baseChart [type]="'pie'" [data]="dadosGrafico2" [options]="configsGrafico2">
+               </canvas>
+            </div>
+
+
+         </div>
+
+
+
+
+      </div>
+
+   </div>
+
+</div>
+
+
+<!-- Atividades recentes -->
+<!-- <aside class="section">
+   <div class="content">
+
+      <div class="card">
+
+         <img [src]="'https://api.dicebear.com/7.x/initials/svg?seed=' 
+        + jwtService.username
+        + '&backgroundColor=4f46e5,6366f1,8b5cf6'" alt="avatar" />
+
+         <div class="informacoes">
+            <p class="title">{{ jwtService.username || 'Carregando...' }}</p>
+            <p class="descricao">{{ jwtService.empresaNome || 'Carregando empresa...' }}</p>
+         </div>
+
+
+      </div>
+
+
+      <div class="ultimos_acessos">
+         <h3>Últimos acessos</h3>
+
+
+         <div class="card">
+            <img src="assets/images/user_2.png" alt="Imagem">
+
+            <div class="informacoes">
+               <p class="title">Gabriel</p>
+               <p class="descricao">Product Designer</p>
+               <p class="tempo">5 minutos atrás</p>
+            </div>
+
+
+         </div>
+
+         <div class="card">
+            <img src="assets/images/user_1.png" alt="Imagem">
+
+            <div class="informacoes">
+               <p class="title">Silvano</p>
+               <p class="descricao">Product Designer</p>
+               <p class="tempo">5 minutos atrás</p>
+            </div>
+
+
+         </div>
+
+      </div>
+
+
+      <div class="agenda">
+
+
+         <h3> Próximas visitas</h3>
+
+         <div class="card">
+
+            <div class="data">
+               <span class="dia_numero">10</span>
+               <span class="dia_texto">DOM</span>
+            </div>
+
+            <div class="informacoes">
+               <p class="title">Visita na casa tal 2</p>
+               <p class="descricao">Avenida tal, rua tal, numero 123</p>
+            </div>
+
+
+         </div>
+
+         <div class="card">
+
+            <div class="data">
+               <span class="dia_numero">23</span>
+               <span class="dia_texto">TER</span>
+            </div>
+
+            <div class="informacoes">
+               <p class="title">Visita na casa tal 2</p>
+               <p class="descricao">Avenida tal, rua tal, numero 123</p>
+            </div>
+
+
+         </div>
+
+      </div>
+
+
+   </div>
+</aside> -->

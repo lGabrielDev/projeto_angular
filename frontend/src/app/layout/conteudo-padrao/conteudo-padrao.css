@@ -1,0 +1,59 @@
+:host {
+   display: flex;
+   gap: 24px;
+   width: 1800px;
+   min-width: 1800px;
+   max-width: 1800px;
+   height: 867px;
+   min-height: 867px;
+   max-height: 867px;
+}
+
+.direita {
+
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+   flex: 1;
+   min-height: 0;
+   min-width: 0;
+
+   router-outlet {
+      display: none;
+   }
+
+}
+
+.meio {
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+   width: 1104px;
+}
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 1800px) {
+   :host {
+
+      flex-direction: column;
+      width: 100%;
+      min-width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-height: 100vh;
+      max-height: none;
+      gap: 0;
+   }
+
+   .direita {
+      width: 100%;
+      padding: 16px 0 0 0;
+      box-sizing: border-box;
+
+   }
+
+   .meio {
+      width: 100%;
+   }
+}

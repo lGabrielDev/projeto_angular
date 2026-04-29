@@ -1,0 +1,105 @@
+/* --- BARRA DE PAGINACAO --- */
+.paginacao {
+  
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 16px 24px;
+   background-color: var(--card);
+   border-radius: 12px;
+   
+   
+   
+   flex: none;
+
+   .info_paginas {
+      font-size: 14px;
+      color: #777;
+
+      b {
+         color: #333;
+      }
+   }
+
+   .controles {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .numeros {
+         display: flex;
+         align-items: center;
+         gap: 8px;
+
+         .ellipsis {
+            color: #999;
+            font-size: 14px;
+            padding: 0 4px;
+         }
+      }
+
+      button {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         min-width: 36px;
+         height: 36px;
+         border-radius: 8px;
+         border: 1px solid #eee;
+         background: white;
+         font-size: 14px;
+         font-weight: 600;
+         color: #666;
+         cursor: pointer;
+         transition: all 0.2s;
+
+         &:hover {
+            background: #f8f9fa;
+            border-color: var(--purple2);
+            color: var(--purple2);
+         }
+
+         &.active {
+            background: var(--purple2);
+            border-color: var(--purple2);
+            color: white;
+         }
+
+         &.btn_seta {
+            font-size: 12px;
+            color: #aaa;
+            
+            &:hover {
+               color: var(--purple2);
+            }
+
+            &:disabled {
+               background-color: #d1d5db; /* Cinza claro */
+               color: #9ca3af;            /* Texto/Ícone cinza */
+               cursor: not-allowed;       /* Ícone de "proibido" no mouse */
+               opacity: 0.7;
+               transform: scale(1);       /* Remove qualquer efeito de aumento no hover */
+               box-shadow: none;
+            }
+         }
+      }
+   }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 1800px) {
+   .paginacao {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      
+      .info_paginas{
+        text-align: center;
+      }
+
+      
+      
+   }
+}

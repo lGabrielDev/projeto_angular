@@ -1,0 +1,115 @@
+input,
+textarea,
+select {
+   justify-content: space-between;
+   padding: 13px 14px;
+   border-radius: 10px;
+   border: 1px solid var(--borda2);
+   font-size: 15px;
+   outline: none;
+   transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s ease;
+   height: 45px;
+   width: 100%;
+   color: var(--font-primary);
+   background: #ffffff;
+   box-shadow: none;
+
+   /* Alinhamento vertical do texto */
+   /* Remove estilos nativos que mudam a altura no mobile e desktop */
+   -webkit-appearance: none;
+   -moz-appearance: none;
+   appearance: none;
+
+   &::placeholder {
+      color: var(--placeholder);
+   }
+
+   &:hover {
+      border-color: rgba(102, 106, 242, 0.22);
+      background: #ffffff;
+   }
+
+   &:focus,
+   &:focus-visible {
+      border-color: var(--purple2);
+      box-shadow: 0 0 0 4px rgba(102, 106, 242, 0.12);
+      background: #ffffff;
+   }
+}
+
+
+textarea {
+   resize: vertical;
+   /* Permite crescer apenas para baixo para não quebrar a largura */
+   min-height: 120px;
+   height: 120px;
+   line-height: 1.5;
+   padding-top: 12px;
+   border-radius: 12px;
+}
+
+
+/* ------------ ajustando cada tipo de input ------------ */
+
+/* date */
+input[type="date"] {
+   min-height: 45px;
+   font-family: "Poppins", sans-serif;
+   display: flex;
+   justify-content: center;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+   cursor: pointer;
+   padding: 0;
+   margin: 0;
+   display: flex;
+}
+
+select {
+   cursor: pointer;
+   line-height: 1.2;
+   background-image:
+      linear-gradient(45deg, transparent 50%, var(--font-secondary) 50%),
+      linear-gradient(135deg, var(--font-secondary) 50%, transparent 50%);
+   background-position:
+      calc(100% - 18px) calc(50% - 3px),
+      calc(100% - 12px) calc(50% - 3px);
+   background-size: 6px 6px, 6px 6px;
+   background-repeat: no-repeat;
+   padding-top: 0;
+   padding-bottom: 0;
+   padding-right: 40px;
+}
+
+/* number */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+   -webkit-appearance: none;
+   margin: 0;
+}
+
+
+
+
+
+/* ------------ disable ------------*/
+input:disabled,
+textarea:disabled,
+select:disabled {
+   background-color: #e2e8f0 !important;
+   color: var(--color-desabilitado) !important;
+   cursor: not-allowed !important;
+   border: 1px solid #cbd5e1 !important;
+   box-shadow: none !important;
+   transform: none !important;
+   opacity: 1 !important;
+
+   i {
+      color: var(--font-secondary)
+   }
+}

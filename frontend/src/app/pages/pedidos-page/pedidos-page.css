@@ -1,0 +1,462 @@
+:host {
+   display: flex;
+   flex: 1;
+   min-height: 0;
+}
+
+/* ========================= ALERTA SUCESSO ==================== */
+.alerta_sucesso {
+   z-index: 1;
+   position: absolute;
+   top: 17px;
+   right: 25px;
+   width: 380px;
+   display: flex;
+   justify-content: center;
+
+   span {
+      text-align: center !important;
+   }
+}
+
+/* ========================= LAYOUT PRINCIPAL ==================== */
+.cabecalho_conteudo {
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+   flex: 1;
+   min-height: 0;
+
+   position: relative;
+}
+
+.conteudo {
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+   flex: 1;
+   min-height: 0;
+
+}
+
+/* ========================= TOPO / RESUMO ==================== */
+.topo_pedidos {
+   display: flex;
+   gap: 24px;
+}
+
+.card_resumo {
+   flex: 1;
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+   padding: 24px 26px;
+   border-radius: var(--radius-md);
+   border: 1px solid var(--borda3);
+   background: var(--card);
+
+   cursor: pointer;
+
+
+   &:hover {
+      border-color: var(--purple2);
+      background-color: var(--purple5);
+   }
+}
+
+.card_resumo.ativo {
+   border-color: var(--purple2);
+
+}
+
+.card_resumo.destaque {
+   background: var(--card);
+}
+
+.label_linha {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 16px;
+}
+
+.label,
+.descricao_secao {
+   font-size: 0.92rem;
+   font-weight: 700;
+   color: var(--font-secondary);
+   letter-spacing: 0.01em;
+}
+
+.badge_status {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 86px;
+   height: 30px;
+   padding: 0 10px;
+   border-radius: 999px;
+   background: var(--purple5);
+   color: var(--purple2);
+   font-size: 0.8rem;
+   font-weight: 600;
+   border: 1px solid rgba(102, 106, 242, 0.14);
+}
+
+.valor {
+   font-size: clamp(1.8rem, 2.2vw, 2.3rem);
+   font-weight: 700;
+   color: var(--font-primary);
+   letter-spacing: -0.03em;
+}
+
+.descricao {
+   font-size: 0.92rem;
+   line-height: 1.5;
+   color: var(--font-secondary);
+}
+
+/* ========================= PAINEL FLUXO ==================== */
+.painel_fluxo {
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+   flex: 1;
+   min-height: 0;
+   padding: 24px 26px;
+   background-color: var(--card);
+}
+
+.painel_header {
+   display: flex;
+   align-items: flex-start;
+   justify-content: space-between;
+   gap: 24px;
+}
+
+h3 {
+   color: var(--font-primary);
+   font-size: 1rem;
+   font-weight: 700;
+   letter-spacing: -0.01em;
+   margin-bottom: 8px;
+}
+
+.legenda_etapas {
+   display: flex;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 14px;
+}
+
+.legenda_item {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-size: 0.84rem;
+   font-weight: 600;
+   color: var(--font-secondary);
+}
+
+.ponto {
+   width: 10px;
+   height: 10px;
+   border-radius: 50%;
+}
+
+/* ========================= CORES ETAPAS ==================== */
+.recebida {
+   background: #94a3b8;
+}
+
+.producao {
+   background: var(--purple2);
+}
+
+.acabamento {
+   background: #f59e0b;
+}
+
+.entrega {
+   background: var(--green1);
+}
+
+/* ========================= LISTA DE PEDIDOS ==================== */
+.lista_pedidos {
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+   overflow-y: auto;
+   padding-right: 4px;
+}
+
+/* ========================= CARD PEDIDO ==================== */
+.pedido_item {
+
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   gap: 20px;
+   padding: 22px 22px 20px;
+   border-radius: 18px;
+   border: 1px solid rgba(226, 232, 240, 0.92);
+   background: var(--card);
+   transition: all 0.25s ease;
+
+
+   &:hover {
+      background-color: #eef2ff;
+   }
+}
+
+.pedido_topo {
+   display: flex;
+   align-items: flex-start;
+   justify-content: space-between;
+   gap: 24px;
+}
+
+.pedido_info {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+}
+
+.pedido_id {
+   font-size: 0.78rem;
+   font-weight: 700;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+   color: #94a3b8;
+}
+
+.pedido_titulo {
+   font-size: 1.02rem;
+   font-weight: 700;
+   color: var(--font-primary);
+   letter-spacing: -0.01em;
+   display: flex;
+   gap: 13px;
+
+}
+
+.pedido_cliente {
+   font-size: 0.92rem;
+   color: var(--font-secondary);
+}
+
+.pedido_meta {
+
+   display: flex;
+   flex-direction: column;
+   align-items: flex-end;
+   gap: 8px;
+   position: absolute;
+   top: 22px;
+   right: 22px;
+}
+
+.prazo,
+.status_atual {
+   font-size: 0.85rem;
+   font-weight: 600;
+   color: var(--font-secondary);
+}
+
+/* ========================= ETAPAS PEDIDO ==================== */
+
+.etapas {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.etapa {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 8px;
+   min-width: 92px;
+}
+
+/* bolinha */
+.marcador {
+   width: 16px;
+   height: 16px;
+   border-radius: 999px;
+   border: 2px solid #cbd5e1;
+   background: #ffffff;
+   cursor: pointer;
+}
+
+.nome {
+   font-size: 0.82rem;
+   font-weight: 600;
+   color: var(--font-secondary);
+   text-align: center;
+}
+
+.etapa_atual .marcador {
+   border-color: var(--purple2);
+   background: var(--card);
+   box-shadow: 0 0 0 4px rgba(102, 106, 242, 0.08);
+}
+
+.etapa_concluida .marcador {
+   border-color: var(--purple2);
+   background: var(--purple2);
+}
+
+.etapa_atual .nome,
+.etapa_concluida .nome {
+   color: var(--font-primary);
+}
+
+.etapa_recebida_cor .marcador {
+   border-color: #94a3b8;
+   box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.1);
+}
+
+/* ========================= LINHA PROGRESSO ==================== */
+.linha {
+   flex: 1;
+   height: 2px;
+   background: #e2e8f0;
+   min-width: 40px;
+}
+
+.linha_progresso {
+   background: var(--purple2);
+}
+
+/* ========================= DESTAQUES ==================== */
+.destacar {
+   color: black;
+}
+
+.atrasado {
+   color: #ef4444;
+   font-weight: bold;
+}
+
+.hoje {
+   color: #f59e0b;
+   font-weight: bold;
+}
+
+.destacar_linha {
+   background-color: #eef2ff;
+}
+
+/* ================================ desabilitado ====================== */
+.pedido_item.entregue,
+.pedido_item.entregue_atrasado {
+   background-color: #e9eef5;
+   border: 1px solid #e9eef5;
+   border-left: 3px solid var(--green1);
+   cursor: default;
+   box-shadow: none;
+   transition: all 0.2s ease;
+
+   &:hover {}
+
+   /* textos ofuscados */
+   .pedido_id,
+   .pedido_titulo,
+   .pedido_cliente,
+   .prazo,
+   .nome,
+   .status_atual {
+      color: #94a3b8 !important;
+   }
+
+   /* badge preserva a cor original */
+   .badge {
+      opacity: 1;
+   }
+}
+
+.pedido_item.entregue_atrasado {
+   border-left: 3px solid var(--red1);
+}
+
+/* ================================ desabilitado ====================== */
+.marcador_desabilitado {
+   cursor: not-allowed;
+   background-color: #e2e8f0 !important;
+   border-color: #cbd5e1 !important;
+   box-shadow: none !important;
+   opacity: 1;
+   transition: all 0.2s ease;
+}
+
+.nome_desabilitado {
+   color: #94a3b8 !important;
+}
+
+/* linha desabilitada */
+.linha.marcador_desabilitado {
+   background-color: #e2e8f0 !important;
+}
+
+/* ========================= badge ===================== */
+.lista_pedidos .badge {
+   width: fit-content;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 1800px) {
+   :host {
+      flex-direction: column;
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      min-height: 0;
+   }
+
+   .cabecalho_conteudo {
+      width: 100%;
+      min-width: 0;
+   }
+
+   .topo_pedidos {
+      flex-direction: column;
+      gap: 16px;
+   }
+
+   .painel_fluxo {
+      padding: 16px;
+   }
+
+   .painel_header {
+      flex-direction: column;
+      gap: 12px;
+   }
+
+   .etapas {
+      flex-wrap: wrap;
+      gap: 8px;
+   }
+
+   .etapa {
+      min-width: 70px;
+   }
+
+   .pedido_meta {
+      position: static;
+      align-items: flex-start;
+   }
+
+   .pedido_topo {
+      flex-direction: column;
+      gap: 12px;
+   }
+
+
+   .alerta_sucesso {
+      position: static;
+      width: 100%;
+
+
+   }
+}

@@ -1,0 +1,628 @@
+<div class="wrapper">
+
+   <!-- alerta criado com sucesso! -->
+   @if(exibirAlertaSucesso()){
+   <div class="alerta_verde alerta_clientes">
+      <i class="fa-solid fa-circle-check"></i>
+      <span class="text">
+         {{mensagemSucesso()}}
+      </span>
+   </div>
+   }
+
+
+   <div class="esquerda">
+
+      <app-cabecalho-component></app-cabecalho-component>
+
+      <!-- barra de filtros -->
+      <div class="barra_filtros_cliente section">
+
+         <div class="busca">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar cliente por nome..." [formControl]="formControlPesquisaPorNome">
+         </div>
+
+         <div class="filtros_selecao">
+            <select [formControl]="formControlFiltroGeral">
+               <option value="todos">Todos</option>
+               <option value="pendentes">Pendentes</option>
+            </select>
+         </div>
+
+         <button class="btn_adicionar" (click)="abrirModalCadastrarOuEditarCliente(false, $event)">
+            <i class="fa-solid fa-plus"></i>
+         </button>
+
+      </div>
+
+      <!-- conteudo -->
+      <div class="container_cards">
+
+         @if(servidorDesligado()){
+         <div class="alerta_vermelho">
+            <i class="fa-solid fa-circle-check"></i>
+            <span class="text">
+               Servidor desligado. Ligue o backend.
+            </span>
+         </div>
+         }
+
+
+         @for (cliente of clientesPaginaAtual(); track cliente.id){
+
+
+         <div class="card_cliente section" (click)="selecionarCliente(cliente)">
+
+            <!-- tag pendente -->
+            @if( cliente.pendente){
+            <i class="fa-solid fa-bookmark pendente"></i>
+            }
+
+            <!-- 3 pontinhos -->
+            <button class="pontinhos" (click)="abrirConteudo3PontinhosDoClienteSelecionado($event, cliente)">
+               <i class="fa-solid fa-ellipsis "></i>
+            </button>
+
+            <!-- conteudo do card -->
+            <div class="perfil">
+
+               <div class="cliente_id_imagem">
+
+                  <h3 class="cliente_id">#{{cliente.numeroCliente}}</h3>
+
+                  <img src="assets/images/random_user.svg" alt="Foto">
+
+
+
+
+
+
+               </div>
+
+               <div class="info">
+
+                  <div class="topo">
+
+                     <span class="nome">{{cliente.nome}}</span>
+
+
+
+
+                  </div>
+
+                  <div class="email_telefone">
+
+                     <p class="detalhe">{{cliente.email}}</p>
+                     <p class="detalhe">{{formatarTelefone(cliente.telefone)}}</p>
+
+                  </div>
+
+               </div>
+
+            </div>
+
+            <!-- conteudo dos 3 pontinhos -->
+            @if(exibirConteudo3PontinhosCard() && clienteSelecionado()?.id == cliente.id){
+
+            <div class="conteudo_tres_pontinhos">
+
+               <button class="btn_acao edit" title="Editar" (click)="abrirModalCadastrarOuEditarCliente(true, $event)">
+                  <i class="fa-solid fa-pen-to-square"></i>
+               </button>
+
+               <button class="btn_acao delete" title="Deletar" (click)="abrirModalConfirmarDelete($event)">
+                  <i class="fa-solid fa-trash-can"></i>
+               </button>
+
+            </div>
+            }
+
+         </div>
+
+         }
+
+
+
+
+
+      </div>
+
+      <!-- paginacao -->
+      <div class="paginacao section">
+
+         <div class="info_paginas">
+            Mostrando <b> {{numeroDoPrimeiroClienteDaPaginaAtual}}-{{numeroDoUltimoClienteDaPaginaAtual}}</b> de
+            <b>{{totalClientes()}}</b> clientes
+         </div>
+
+         <div class="controles">
+            <button (click)="paginaAnterior()" [disabled]="paginaAtual() === 0">
+               <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <!-- <div class="numeros">
+               <button class="num active">1</button>
+               <button class="num">2</button>
+               <button class="num">3</button>
+               <span class="ellipsis">...</span>
+               <button class="num">11</button>
+            </div> -->
+
+            <button (click)="proximaPagina()" [disabled]="paginaAtual() + 1 >= totalPages()">
+               <i class="fa-solid fa-chevron-right"></i>
+            </button>
+         </div>
+      </div>
+
+
+   </div>
+
+
+
+
+
+
+
+
+
+
+
+   @if(exibirAsideInformacoesCliente()){
+
+   <div class="modal_aside_cliente exibir_modal">
+
+      <aside class="section">
+
+         <div class="content" #contentDoAsideElemento>
+
+            <!-- 3 pontinhos do cliente selecionado -->
+            <button class="pontinhos pontinhos_aside"
+               (click)="abrirConteudo3PontinhosDoAside($event, clienteSelecionado())">
+               <i class="fa-solid fa-ellipsis "></i>
+            </button>
+
+            @if(versaoMobileAtiva()){
+            <button class="close_3_pontinhos" (click)="fecharModalInformacoesCliente()">
+               <i class="fa-solid fa-xmark"></i>
+            </button>
+            }
+
+            @if(exibirConteudo3PontinhosAside() && clienteSelecionado()){
+            <div class="conteudo_tres_pontinhos conteudo_tres_pontinhos_aside">
+
+               <button class="btn_acao edit" title="Editar" (click)="abrirModalCadastrarOuEditarCliente(true, $event)">
+                  <i class="fa-solid fa-pen-to-square"></i>
+               </button>
+
+               <button class="btn_acao delete" title="Deletar" (click)="abrirModalConfirmarDelete($event)">
+                  <i class="fa-solid fa-trash-can"></i>
+               </button>
+
+            </div>
+            }
+
+            <!-- cabecalho com fotinha -->
+            <div class="perfil_detalhe">
+
+               <div class="avatar_grande">
+                  <img src="assets/images/random_user.svg" alt="Foto">
+               </div>
+
+               <div class="nome_status">
+                  <h2>{{clienteSelecionado()?.nome}}</h2>
+
+
+                  @if(clienteSelecionado()?.pendente){
+                  <i class="fa-solid fa-bookmark pendente"></i>
+                  }
+
+                  <h3 class="cliente_id">#{{clienteSelecionado()?.numeroCliente}}</h3>
+
+               </div>
+
+               <hr>
+
+
+
+
+            </div>
+
+
+            <div class="pessoais-endereco">
+               <!-- dados pessoais -->
+               <div class="grupo_info">
+                  <h3><i class="fa-solid fa-user"></i> Dados Pessoais</h3>
+
+
+                  <div class="item_info nome_completo">
+                     <label>Nome completo</label>
+                     <p>{{ clienteSelecionado()?.nome }} {{ clienteSelecionado()?.sobrenome }}</p>
+                  </div>
+
+
+                  <div class="item_info email">
+                     <label>E-mail</label>
+                     <p class="email">{{clienteSelecionado()?.email}}</p>
+                  </div>
+
+                  <div class="item_info telefone">
+                     <label>Telefone</label>
+                     <p>{{formatarTelefone(clienteSelecionado()?.telefone)}}</p>
+                  </div>
+
+                  <!-- remover esse campo..... -->
+
+               </div>
+
+               <!-- Endereco -->
+               <div class="grupo_info">
+                  <h3><i class="fa-solid fa-location-dot"></i> Endereço</h3>
+
+
+
+
+                  <div class="item_info rua_numero_casa">
+                     <label>Rua</label>
+                     <p [hidden]="!clienteTemEndereco()">{{clienteSelecionado()?.enderecoCompleto?.rua}}, nº
+                        {{clienteSelecionado()?.enderecoCompleto?.numero_casa}}</p>
+                  </div>
+
+
+
+
+                  <div class="item_info">
+                     <label>Bairro</label>
+                     <p [hidden]="!clienteTemEndereco()">{{clienteSelecionado()?.enderecoCompleto?.bairro}}</p>
+                  </div>
+
+
+                  <div class="item_info">
+                     <label>CEP</label>
+                     <p [hidden]="!clienteTemEndereco()">{{formatarCEP(clienteSelecionado()?.enderecoCompleto?.cep)}}
+                     </p>
+                  </div>
+
+
+                  <div class="item_info">
+                     <label>Cidade / UF</label>
+                     <p [hidden]="!clienteTemEndereco()">{{clienteSelecionado()?.enderecoCompleto?.cidade}} -
+                        {{clienteSelecionado()?.enderecoCompleto?.uf}}</p>
+                  </div>
+
+
+               </div>
+
+            </div>
+
+            <!-- Quantos pedidos e se tem valor pendente -->
+            <!-- <div class="resumo_financeiro">
+            <div class="card_resumo pedidos">
+               <div class="icon_titulo">
+                  <i class="fa-solid fa-box"></i>
+                  <label>Pedidos</label>
+               </div>
+   
+              
+               <span>0</span> 
+            </div>
+   
+            <div class="card_resumo pendente">
+               <div class="icon_titulo">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                  <label>Pendente</label>
+               </div>
+               
+              
+               <span>R$ 0,00</span>
+            </div>
+         </div> -->
+
+            <!-- botoes -->
+            <div class="acoes_aside">
+
+               <button class="whatsapp" (click)="abrirChatWhatsApp()"
+                  [class.button_disabled]="clienteNaoPossuiTelefone">
+                  <i class="fa-brands fa-whatsapp"></i>
+                  Whatsapp
+               </button>
+
+               @if(exibirMensagemClienteNaoPossuiTelefone()){
+               <div class="alerta_vermelho">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span class="text">Cliente não possui telefone</span>
+               </div>
+               }
+
+
+
+               <button class="btn_primario" (click)="irParaPaginaOrcamentos()">
+
+                  Criar Orçamento
+               </button>
+
+            </div>
+
+         </div>
+
+      </aside>
+
+   </div>
+
+
+
+   }
+
+
+</div>
+
+
+<!-- modal para criar cliente -->
+<div class="modal_cadastrar_editar_cliente" [class.exibir_modal]="exibirModalAdicionarCliente()">
+
+   <div class="modal_container">
+
+      <div class="modal_header">
+
+         @if(modoEdicao()){
+         <div class="icon_novo_cliente">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <div class="titulos_modal">
+               <h2>Editar Cliente #{{clienteSelecionado()?.numeroCliente}}</h2>
+               <span>{{clienteSelecionado()?.nome}}</span>
+            </div>
+         </div>
+         }
+         @else{
+         <div class="icon_novo_cliente">
+            <i class="fa-solid fa-user-plus"></i>
+            <div class="titulos_modal">
+               <h2>Novo Cliente #{{idDoProximoCliente()}}</h2>
+            </div>
+         </div>
+         }
+
+         <!-- X cancelar -->
+         <button class="btn_close" (click)="fecharModalCadastrarOuEditarCliente()"><i
+               class="fa-solid fa-xmark"></i></button>
+
+      </div>
+
+      <form class="modal_form" [formGroup]="formularioInsano">
+
+         <div class="form_section">
+            <h3>Dados Pessoais</h3>
+
+
+            <div class="row">
+
+               <div class="input_group flex_2">
+
+                  <label>Nome</label>
+                  <input type="text" placeholder="" formControlName="nome">
+
+
+                  @if(exibirMensagemErro('nome')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{ getMensagemErro('nome') }}</span>
+                  </div>
+                  }
+
+               </div>
+
+               <div class="input_group flex_2">
+                  <label>Sobrenome</label>
+                  <input type="text" placeholder="" formControlName="sobrenome">
+
+
+                  @if(exibirMensagemErro('sobrenome')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{ getMensagemErro('sobrenome') }}</span>
+                  </div>
+                  }
+               </div>
+
+
+            </div>
+
+
+            <div class="row">
+
+               <div class="input_group">
+                  <label>E-mail</label>
+                  <input type="email" placeholder="exemplo@email.com" formControlName="email">
+
+                  @if(exibirMensagemErro('email')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{ getMensagemErro('email')}}</span>
+                  </div>
+                  }
+               </div>
+
+
+               <div class="input_group">
+
+                  <label>Telefone</label>
+                  <input type="text" placeholder="(00) 00000-0000" formControlName="telefone"
+                     mask="(00) 0000-0000||(00) 0 0000-0000">
+
+
+
+                  @if(exibirMensagemErro('telefone')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{ getMensagemErro('telefone')}}</span>
+                  </div>
+                  }
+
+               </div>
+
+            </div>
+
+         </div>
+
+         <div class="form_section">
+
+            <h3>Endereço</h3>
+
+            <!-- CEP e Nº -->
+            <div class="row">
+
+               <div class="input_group flex_1">
+                  <label>CEP</label>
+                  <input type="text" placeholder="00000-000" formControlName="cep" (blur)="buscarCep()" ,
+                     (focus)="cepErrado.set(true)" mask="00000-000">
+
+
+                  @if(exibirMensagemErro('cep')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{ getMensagemErro('cep')}}</span>
+                  </div>
+                  }
+
+
+               </div>
+
+               <div class="input_group flex_1">
+                  <label>Nº</label>
+                  <input type="text" formControlName="numero_casa">
+
+                  @if(exibirMensagemErro('numero_casa')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{ getMensagemErro('numero_casa')}}</span>
+                  </div>
+                  }
+               </div>
+
+            </div>
+
+            <!-- Bairro e Rua -->
+            <div class="row">
+
+               <div class="input_group flex_1">
+                  <label>Rua</label>
+                  <input type="text" formControlName="rua">
+               </div>
+
+               <div class="input_group flex_1">
+                  <label>Bairro</label>
+                  <input type="text" formControlName="bairro">
+               </div>
+
+            </div>
+
+            <!-- Cidade e UF -->
+            <div class="row">
+
+               <div class="input_group flex_1">
+                  <label>Cidade</label>
+                  <input type="text" formControlName="cidade">
+               </div>
+
+               <div class="input_group flex_1">
+                  <label>UF</label>
+                  <input type="text" formControlName="uf">
+               </div>
+
+            </div>
+
+
+
+
+         </div>
+
+         <div class="modal_footer">
+
+
+            <button type="button" class="btn_limpar" (click)="limparFormulario()">
+               Limpar
+            </button>
+
+
+            <button type="submit" class="btn_primario" (click)=" modoEdicao() ? editarCliente() : criarCliente() "
+               [class.button_disabled]="formularioInsano.invalid || cepErrado()">
+               {{modoEdicao() ? 'Editar' : 'Adicionar'}}
+            </button>
+
+         </div>
+
+         @if(servidorDesligado()){
+         <div class="alerta_vermelho">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span class="text">Servidor Desligado. Ligue o Backend.</span>
+         </div>
+         }
+
+
+      </form>
+
+   </div>
+
+</div>
+
+
+
+<!-- modal confirmar delete -->
+<div class="modal_confirmar_delete" [class.exibir_modal]="exibirModalConfirmarDelete()">
+
+   <div class="modal_container">
+
+      <div class="modal_header">
+
+         <h2>Excluir Cliente #{{clienteSelecionado()?.numeroCliente}}</h2>
+
+         <button class="btn_close" (click)="fecharModalConfirmarDelete()">
+            <i class="fa-solid fa-xmark"></i>
+         </button>
+
+      </div>
+
+      <div class="modal_content_confirm">
+
+         <p>
+            Tem certeza que deseja excluir o cliente
+            <strong>{{clienteSelecionado()?.nome}}</strong>?
+         </p>
+         <p>Todos os orçamentos e pedidos desse cliente também vão ser deletados.</p>
+
+
+
+      </div>
+
+      <div class="footer_confirm">
+
+
+         <div class="buttons">
+
+            <button type="button" class="btn_cancelar" (click)="fecharModalConfirmarDelete()">
+               Cancelar
+            </button>
+
+            <button type="button" class="btn_deletar" (click)="deletarCliente()">
+               Confirmar
+            </button>
+
+         </div>
+
+         @if(servidorDesligado()){
+         <div class="alerta_vermelho">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span class="text">Servidor Desligado. Ligue o Backend.</span>
+         </div>
+         }
+
+
+
+      </div>
+
+   </div>
+
+</div>
+
+
+<!-- modal aside mobile cliente -->

@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  service-marcenaria-backend: #nome de comunicacao entre os services do docker
+    image: lgabrieldev/backend-marcenaria:1.0
+    container_name: container_marcenaria-backend
+    ports:
+      - "8080:8080"
+    networks:
+      - minha-rede-insana
+    environment: #criamos as variavies de ambinte pra essa container
+      url_banco_insano: ${ARQUIVO_ENV_BANCO}
+      usuario_banco_insano: ${ARQUIVO_ENV_USUARIO}
+      usuario_senha_insano:  ${ARQUIVO_ENV_SENHA}
+
+      nome_arquivo_excel:  ${ARQUIVO_ENV_NOME_ARQUIVO}
+      caminho_arquivo_excel:  ${ARQUIVO_ENV_CAMINHO_ARQUIVO_EXCEL}
+
+networks:
+  minha-rede-insana:
+    external: true

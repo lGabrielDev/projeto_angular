@@ -1,0 +1,173 @@
+/* fonts */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import "./styles/section.css";
+@import "./styles/warning.css";
+@import "./styles/checkbox.css";
+@import "./styles/buttons.css";
+@import "./styles/animacoes.css";
+@import "./styles/inputs.css";
+@import "./styles/badges.css";
+@import "./styles/filtros.css";
+@import "./styles/paginacao.css";
+@import "./styles/scrollbar.css";
+@import "./styles/tres_pontinhos.css";
+@import "./styles/modal_cadastrar_editar_cliente.css";
+@import "./styles/modal_confirmar_delete.css";
+@import "./styles/modal_cancelar_orcamento.css";
+@import "./styles/modal_aside_informacoes_adicionais_cliente.css";
+@import "tailwindcss";
+@import "./styles/modal_criar_orcamento.css";
+@import "./styles/loading.css";
+
+
+
+:root {
+   /* ======================= Colors =======================
+
+/* background */
+--background: #64748b;
+--card: #ffffff;
+
+/* font */
+--font-primary: #0f172a;
+--font-secondary: #64748b;
+
+/* disabled */
+--background-desabilitado: #e2e8f0;
+--color-desabilitado: #94a3b8;
+
+/* roxo */
+--purple1: #4338ca;
+--purple2: #6366f1;
+--purple3: #a5b4fc;
+--purple4: #eef2ff;
+--purple5: #f8fafc;
+
+/* green */
+--green1: #15803d;
+--green2: #dcfce7;
+
+/* red */
+--red1: #b91c1c;
+--red2: #fee2e2;
+
+/* grey */
+--grey1: #f8fafc;
+
+/* bordas */
+--borda1: #e2e8f0;
+--borda2: #cbd5e1;
+--borda3: rgba(100, 116, 139, 0.2);
+
+/* placeholder */
+--placeholder: #94a3b8;
+
+/* whatsapp */
+--verde-whatsapp: #16a34a;
+
+/* cabecalho orcamentos */
+--cabecalho_orcamento: #334155;
+
+
+/* box shadow */
+--shadow-sm: none;
+--shadow-md: none;
+--shadow-lg: none;
+--radius-sm: 14px;
+--radius-md: 20px;
+--radius-lg: 28px;
+/* animacoes */
+--animacao1: surgindo 0.2s ease-out;
+}
+
+/* ===== Reset =====*/
+html {
+   font-size: 15.67px;
+   scroll-behavior: smooth;
+}
+
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   font-family: "Poppins", sans-serif;
+   color: var(--font-secondary);
+   border: none;
+   /* user-select: none; */
+
+}
+
+body {
+   width: 100%;
+   min-height: 100%;
+   height: auto;
+   
+   /* background:
+      radial-gradient(circle at top left, rgba(124, 58, 237, 0.08), transparent 28%),
+      radial-gradient(circle at top right, rgba(36, 192, 154, 0.08), transparent 22%),
+      linear-gradient(180deg, #f7f9fc 0%, var(--background) 100%); */
+
+      background-color: var(--background);
+      
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   padding: 24px;
+   color: var(--font-primary);
+
+}
+
+a,
+button,
+input,
+textarea {
+   transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+}
+
+::selection {
+   background: rgba(102, 106, 242, 0.18);
+   color: var(--font-primary);
+}
+
+/* reset */
+/* reset */
+/* reset */
+
+
+/* AJUSTE ESPECÍFICO PARA O ÍCONE DO DATE */
+
+.no-scroll {
+   overflow: hidden;
+}
+
+
+
+
+
+
+
+
+
+/* ------------------------ auxiliares ------------------------ */
+.exibir_modal {
+    display: flex !important;
+}
+
+
+.esconder_elemento {
+    display: none !important;
+}
+
+
+/* ===== MOBILE ===== */
+@media (max-width: 1800px) {
+   body {
+      padding: 8px;
+   }
+}

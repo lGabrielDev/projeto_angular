@@ -1,0 +1,35 @@
+/* tamanho do icone [] */
+input[type="checkbox"] {
+   width: 20px;
+   height: 20px;
+   /* Aumentei um pouco de 10px para 18px para ser clicável */
+   cursor: pointer;
+   /* Remove margens padrão que podem deslocar o ícone */
+
+   /* Importante: resetar o 100% que você colocou no input geral */
+   flex-shrink: 0;
+}
+
+.checkbox {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   width: fit-content;
+   padding: 11px;
+   border-radius: 10px;
+   transition: all 0.3s ease;
+   cursor: pointer;
+  
+
+   p {
+      font-size: 15px;
+      
+   }
+
+}
+
+.checkbox:hover{
+      transform: translateY(-2px);
+      background-color: var(--purple4);
+   
+}

@@ -1,0 +1,30 @@
+
+
+<!-- prazo de entrega -->
+<div class="row">
+
+   <div class="input_group flex_2">
+
+      <label for="prazo_entrega" class="label_input_sinal">Prazo de entrega</label>
+      <input class="" type="number" id="prazo_entrega" formControlName="prazo_entrega"
+         (input)="limitarQuantidadeDeDigitos('prazo_entrega', $event.target.value, 3)">
+
+
+      @if(exibirMensagemErro('prazo_entrega')){
+      <div class="alerta_vermelho">
+         <i class="fa-solid fa-circle-exclamation"></i>
+         <span class="text">{{getMensagemErro('prazo')}}</span>
+      </div>
+
+      }
+
+
+   </div>
+
+
+
+
+
+
+
+</div>

@@ -1,0 +1,25 @@
+.badge {
+padding: 4px 10px;
+   border-radius: 6px;
+   font-size: 11px;
+   font-weight: 700;
+   text-transform: capitalize;
+   display: inline-block; /* Garante que o padding funcione bem */
+}
+
+/* --- NOVAS TAGS --- */
+
+.aguardando {
+   background: #e5e7eb; /* Cinza suave */
+   color: #636e72;      /* Texto neutro */
+}
+
+.aprovado {
+   background: #dcfce7; /* Verde menta bem clarinho */
+   color: #15803d;      /* Verde floresta (boa leitura) */
+}
+
+.recusado {
+   background: #fee2e2; /* Vermelho rosa bem suave */
+   color: #b91c1c;      /* Vermelho escuro/alerta */
+}

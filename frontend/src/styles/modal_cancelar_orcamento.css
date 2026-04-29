@@ -1,0 +1,148 @@
+/* ------------- MODAL EXCLUSIVO: CANCELAR ORÇAMENTO ------------- */
+
+.modal_cancelar_orcamento {
+    /* --- EXIBIÇÃO --- */
+    &.exibir_modal {
+        display: flex !important;
+    }
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+
+    .modal_container {
+        width: 100%;
+        max-width: 500px;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: none;
+        animation: var(--animacao1);
+
+        /* HEADER */
+        .modal_header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+
+            h2 {
+                font-size: 18px;
+                color: #333;
+                margin: 0;
+            }
+
+            .btn_close {
+                background: none;
+                border: none;
+                font-size: 20px;
+                cursor: pointer;
+                color: #999;
+                transition: 0.2s;
+                &:hover { color: #333; }
+            }
+        }
+
+        /* CONTEÚDO */
+        .modal_content {
+            padding: 24px;
+
+            p {
+                font-size: 15px;
+                color: #555;
+                line-height: 1.5;
+                margin-bottom: 16px;
+
+                strong { color: #333; }
+            }
+
+            .input_group {
+                label {
+                    display: block;
+                    font-size: 14px;
+                    color: #333;
+                    margin-bottom: 8px;
+                    font-weight: 600;
+                }
+
+                select {
+                    width: 100%;
+                    padding: 12px;
+                    border: 1px solid #ddd;
+                    border-radius: 8px;
+                    font-size: 14px;
+                    background-color: white;
+                    cursor: pointer;
+                    color: #334155;
+                    appearance: none;
+                    background-image:
+                        linear-gradient(45deg, transparent 50%, #64748b 50%),
+                        linear-gradient(135deg, #64748b 50%, transparent 50%);
+                    background-position:
+                        calc(100% - 20px) calc(50% - 3px),
+                        calc(100% - 14px) calc(50% - 3px);
+                    background-size: 6px 6px, 6px 6px;
+                    background-repeat: no-repeat;
+                    &:focus {
+                        outline: none;
+                        border-color: #007bff;
+                        box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+                    }
+                }
+            }
+        }
+
+        /* RODAPÉ */
+        .footer_confirm {
+            padding: 24px;
+            border-top: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+
+            .buttons {
+                display: flex;
+                gap: 12px;
+
+                button {
+                    flex: 1;
+                    padding: 12px 24px;
+                    border-radius: 10px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: 0.2s;
+                }
+            }
+        }
+    }
+}
+
+
+@media (max-width: 1800px) {
+   .modal_cancelar_orcamento {
+      .modal_container {
+         max-width: 330px;
+
+         .modal_header {
+            padding: 16px;
+         }
+
+         .modal_content {
+            padding: 16px;
+         }
+
+         .footer_confirm {
+            padding: 16px;
+         }
+      }
+   }
+}

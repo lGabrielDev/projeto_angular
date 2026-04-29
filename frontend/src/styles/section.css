@@ -1,0 +1,7 @@
+.section {
+   background-color: white;
+   border-radius: var(--radius-md);
+   padding: 20px;
+   border: 1px solid var(--borda3);
+   box-shadow: var(--shadow-sm);
+}

@@ -1,0 +1,221 @@
+<div class="cabecalho_conteudo">
+
+   <!-- alerta pedido criado com sucesso! -->
+   @if(exibirAlertaSucesso()){
+   <div class="alerta_verde alerta_sucesso">
+      <i class="fa-solid fa-circle-check"></i>
+      <span class="text">
+         {{mensagemSucesso()}}
+
+      </span>
+   </div>
+   }
+
+
+   <app-cabecalho-component></app-cabecalho-component>
+
+
+
+
+
+   <div class="conteudo">
+
+
+      <section class="topo_pedidos">
+
+         <div class="section card_resumo destaque" [class.ativo]="filtroEtapa() === 'RECEBIDO'"
+            (click)="filtrarPorEtapa('RECEBIDO')">
+            <div class="label_linha">
+               <span class="label">Não iniciados</span>
+
+            </div>
+
+            <strong class="valor">{{pedidosRecebidos()}}</strong>
+
+         </div>
+
+         <div class="section card_resumo" [class.ativo]="filtroEtapa() === 'PRODUCAO'"
+            (click)="filtrarPorEtapa('PRODUCAO')">
+            <span class="label">Em produção</span>
+            <strong class="valor">{{pedidosProducao()}}</strong>
+
+         </div>
+
+         <div class="section card_resumo" [class.ativo]="filtroEtapa() === 'ENTREGUE'"
+            (click)="filtrarPorEtapa('ENTREGUE')">
+            <span class="label">Entregues (Esse ano) </span>
+            <strong class="valor">{{pedidosEntregues()}}</strong>
+
+         </div>
+
+      </section>
+
+
+      <section class="section painel_fluxo">
+
+         <div class="painel_header">
+            <div>
+               <h3>Fluxo de Produção</h3>
+
+            </div>
+
+            <!-- <div class="legenda_etapas">
+               <span class="legenda_item"><span class="ponto recebida"></span>Recebido</span>
+               <span class="legenda_item"><span class="ponto producao"></span>Produção</span>
+               <span class="legenda_item"><span class="ponto entrega"></span>Entrega</span>
+            </div> -->
+
+
+         </div>
+
+         <div class="lista_pedidos">
+
+
+            @for (pedido of pedidosPaginaAtual(); track pedido.id) {
+
+            <article class="pedido_item "
+               [class.destacar_linha]="pedido.orcamento?.id === orcamentoIdDoPedidoSelecionado()"
+               [class.entregue]="pedido.etapa == 'ENTREGUE' && pedido.atrasado == false"
+               [class.entregue_atrasado]="pedido.etapa == 'ENTREGUE' && pedido.atrasado == true">
+
+
+               @if(pedido.etapa == "ENTREGUE"){
+
+               <span class="badge" [class.aprovado]="pedido.atrasado == false"
+                  [class.recusado]="pedido.atrasado == true">{{ pedido.atrasado == false ? 'Entregue sem atrasos' : '
+                  Entrega com atraso' }} </span>
+               }
+
+
+
+
+               <div class="pedido_topo">
+                  <div class="pedido_info">
+                     <span class="pedido_id">Nº Pedido #{{ pedido.numeroPedido }}</span>
+
+                     <h4 class="pedido_titulo">
+                        <span>{{ pedido.orcamento?.titulo}} </span>
+                        <span>(#{{ pedido.orcamento?.numeroOrcamento}})</span>
+
+                     </h4>
+
+                     <p class="pedido_cliente">
+                        Cliente: {{ pedido.orcamento?.nomeCliente }}
+                     </p>
+                  </div>
+
+                  @if(pedido.etapa != 'ENTREGUE'){
+                  <div class="pedido_meta">
+                     <p class="prazo">
+                        {{ pedido.orcamento?.prazo_entrega == 0 ? '' : ('Previsao: ' +
+                        (pedido.dataPrevistaEntrega | date:'dd/MM/yyyy')) }}
+                     </p>
+
+                     <p class="status_atual">
+                        <span class="destacar" [class.atrasado]="pedido.atrasado"
+                           [class.hoje]="(pedido.diasRestantes === 0 || pedido.diasRestantes === 1) && pedido.orcamento?.prazo_entrega > 0">
+                           {{formatarDiasRestantes(pedido)}}</span>
+                     </p>
+                  </div>
+                  }
+                  @else{
+
+                  <div class="pedido_meta">
+
+                     <p class="prazo">
+                        {{ pedido.orcamento?.prazo_entrega == 0 ? '' : ('Previsao: ' +
+                        (pedido.dataPrevistaEntrega | date:'dd/MM/yyyy')) }}
+                     </p>
+
+                     <p class="prazo">
+                        {{ pedido.orcamento?.prazo_entrega == 0 ? '' : ('Entrega: ' +
+                        (pedido.dataEntrega | date:'dd/MM/yyyy')) }}
+                     </p>
+
+                     <p class="prazo">
+                        {{formatarDiasDeEntrega(pedido)}}
+                     </p>
+
+
+
+
+
+
+
+                  </div>
+                  }
+
+
+               </div>
+
+               <!-- etapas -->
+               <div class="etapas" [class.esconder_elemento]="pedido.etapa == 'ENTREGUE' ">
+
+                  <div class="etapa" [class.etapa_concluida]="true">
+                     <span class="marcador" [class.marcador_desabilitado]="pedido.etapa == 'ENTREGUE' "
+                        (click)="alterarEtapaPedido(pedido, 'RECEBIDO')"></span>
+                     <span class="nome" [class.nome_desabilitado]="pedido.etapa == 'ENTREGUE' ">Recebido</span>
+                  </div>
+
+                  <div class="linha linha_progresso" [class.marcador_desabilitado]="pedido.etapa == 'ENTREGUE' "></div>
+
+                  <div class="etapa" [class.etapa_atual]="pedido.etapa == 'RECEBIDO' "
+                     [class.etapa_concluida]="pedido.etapa == 'PRODUCAO' || pedido.etapa == 'ENTREGUE'">
+                     <span class="marcador " [class.marcador_desabilitado]="pedido.etapa == 'ENTREGUE' "
+                        (click)="alterarEtapaPedido(pedido, 'PRODUCAO')"></span>
+                     <span class="nome" [class.nome_desabilitado]="pedido.etapa == 'ENTREGUE' ">Produção</span>
+                  </div>
+
+                  <div class="linha" [class.linha_progresso]="pedido.etapa == 'PRODUCAO' || pedido.etapa == 'ENTREGUE' "
+                     [class.marcador_desabilitado]="pedido.etapa == 'ENTREGUE' "></div>
+
+                  <div class="etapa" [class.etapa_concluida]="pedido.etapa == 'ENTREGUE' "
+                     [class.etapa_atual]="pedido.etapa == 'PRODUCAO' ">
+                     <span class="marcador" [class.marcador_desabilitado]="pedido.etapa == 'ENTREGUE' "
+                        (click)="alterarEtapaPedido(pedido, 'ENTREGUE')"></span>
+                     <span class="nome" [class.nome_desabilitado]="pedido.etapa == 'ENTREGUE' ">Entrega</span>
+                  </div>
+
+               </div>
+
+            </article>
+
+            }
+
+         </div>
+
+
+      </section>
+
+      <!-- paginacao -->
+      <div class="paginacao section">
+
+         <div class="info_paginas">
+            Mostrando <b> {{numeroDoPrimeiroPedido}}-{{numeroDoUltimoPedido}}</b> de
+            <b>{{totalPedidos()}}</b> pedidos
+         </div>
+
+
+         <div class="controles">
+            <button (click)="paginaAnterior()" [disabled]="paginaAtual() === 0">
+               <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <!-- <div class="numeros">
+               <button class="num active">1</button>
+               <button class="num">2</button>
+               <button class="num">3</button>
+               <span class="ellipsis">...</span>
+               <button class="num">11</button>
+            </div> -->
+
+            <button (click)="proximaPagina()" [disabled]="paginaAtual() + 1 >= totalPages()">
+               <i class="fa-solid fa-chevron-right"></i>
+            </button>
+         </div>
+      </div>
+
+
+   </div>
+
+</div>

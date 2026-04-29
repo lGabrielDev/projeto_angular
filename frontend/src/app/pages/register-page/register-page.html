@@ -1,0 +1,120 @@
+<div class="login_page">
+
+   <!-- ================= HERO ================= -->
+   <section class="hero_panel">
+
+      <div class="brand_copy">
+         <span class="eyebrow">Cadastro de Usuário</span>
+
+         <h1>
+            Crie seu acesso ao sistema.
+         </h1>
+
+         <p>
+            Registre um novo usuário para acessar o painel comercial.
+         </p>
+      </div>
+
+      <div class="hero_metrics">
+
+         <article class="metric_card">
+            <span class="label">Segurança</span>
+            <strong>Alta</strong>
+            <span class="detail">controle de acesso</span>
+         </article>
+
+         <article class="metric_card">
+            <span class="label">Perfis</span>
+            <strong>2</strong>
+            <span class="detail">admin e comum</span>
+         </article>
+
+         <article class="metric_card accent">
+            <span class="label">Sistema</span>
+            <strong>Ativo</strong>
+            <span class="detail">pronto para uso</span>
+         </article>
+
+      </div>
+
+   </section>
+
+   <!-- ================= REGISTER ================= -->
+   <section class="login_panel">
+
+      <div class="login_header">
+         <span class="tag">Novo usuário</span>
+
+         <h2>Criar conta</h2>
+
+         <p>
+            Preencha os dados abaixo para registrar um usuário.
+         </p>
+      </div>
+
+      <form class="login_form" [formGroup]="formularioInsano">
+
+         <!-- USER -->
+
+
+         <div class="field">
+            <label>Usuário</label>
+            <input type="text" placeholder="Nome de usuário" formControlName="username"
+               (blur)="verificarSeUsuarioJaExisteNoBanco()" />
+         </div>
+
+
+         @if (exibirMensagemErro('username')) {
+         <div class="alerta_vermelho">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span class="text">{{ getMensagemErro('username') }}</span>
+         </div>
+         }
+
+
+         <!-- NOME DA EMPRESA -->
+         <div class="field">
+            <label>Nome da empresa</label>
+            <input type="text" placeholder="Senha" formControlName="nomeEmpresa" />
+         </div>
+
+         @if (exibirMensagemErro('nomeEmpresa')) {
+         <div class="alerta_vermelho">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span class="text">{{ getMensagemErro('nomeEmpresa') }}</span>
+         </div>
+         }
+
+
+         <!-- PASSWORD -->
+         <div class="field">
+            <label>Senha</label>
+            <input type="password" placeholder="Senha" formControlName="password" />
+         </div>
+
+
+         @if (exibirMensagemErro('password')) {
+         <div class="alerta_vermelho">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span class="text">{{ getMensagemErro('password') }}</span>
+         </div>
+         }
+
+
+
+         <!-- BOTÃO -->
+         <button type="submit" class="btn_primario" [class.button_disabled]="formularioInsano.invalid"
+            (click)="cadastrarUsuario()">
+            Criar conta
+         </button>
+
+      </form>
+
+      <!-- SUPORTE -->
+      <div class="support_box">
+         <span class="support_title">Já possui cadastro? <a routerLink="/login">Clique aqui</a></span>
+      </div>
+
+   </section>
+
+</div>

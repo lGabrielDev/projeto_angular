@@ -1,0 +1,6 @@
+export enum MotivoCancelamento {
+  MUITO_CARO = 'MUITO_CARO',
+  PRAZO_LONGO = 'PRAZO_LONGO',
+  FORMA_PAGAMENTO = 'FORMA_PAGAMENTO',
+  OUTRO = 'OUTRO'
+}

@@ -1,0 +1,112 @@
+<div class="login_page ">
+
+   <!-- ================= HERO ================= -->
+   <section class="hero_panel ">
+
+      <div class="brand_copy">
+         <span class="eyebrow">Painel Comercial</span>
+
+         <h1>
+            Gerencie clientes, orçamentos e pedidos em um só lugar.
+         </h1>
+
+         <p>
+            Fluxo comercial organizado, visual e pronto para o dia a dia da operação.
+         </p>
+      </div>
+
+      <div class="hero_metrics">
+
+         <article class="metric_card">
+            <span class="label">Orçamentos ativos</span>
+            <strong>128</strong>
+            <span class="detail">pipeline em tempo real</span>
+         </article>
+
+         <article class="metric_card">
+            <span class="label">Clientes novos</span>
+            <strong>+32%</strong>
+            <span class="detail">crescimento recente</span>
+         </article>
+
+         <article class="metric_card accent">
+            <span class="label">Produtividade</span>
+            <strong>Alta</strong>
+            <span class="detail">processo centralizado</span>
+         </article>
+
+      </div>
+
+   </section>
+
+   <!-- ================= LOGIN ================= -->
+   <section class="login_panel ">
+
+      <div class="login_header">
+         <span class="tag">Acesso restrito</span>
+
+         <h2 class="entrar_sistema">Entrar no sistema</h2>
+
+         <p>
+            Use suas credenciais para acessar o painel.
+         </p>
+      </div>
+
+      <!-- 🔥 AQUI É O PONTO PRINCIPAL -->
+      <form class="login_form"
+            [formGroup]="formularioInsano"
+            (ngSubmit)="logar()">
+
+         <!-- USER -->
+         <div class="field">
+            <label>Usuário</label>
+            <input type="text"
+                   placeholder="Seu usuário"
+                   formControlName="username" />
+
+            @if (exibirMensagemErro('username')) {
+               <div class="alerta_vermelho">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span class="text">{{ getMensagemErro('username') }}</span>
+               </div>
+            }
+         </div>
+
+         <!-- PASSWORD -->
+         <div class="field">
+            <label>Senha</label>
+            <input type="password"
+                   placeholder="Sua senha"
+                   formControlName="password" />
+
+            @if (exibirMensagemErro('password')) {
+               <div class="alerta_vermelho">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  <span class="text">{{ getMensagemErro('password') }}</span>
+               </div>
+            }
+         </div>
+
+         <!-- BOTÃO -->
+         <button type="submit" class="btn_primario">
+            Entrar
+         </button>
+
+         <!-- ERRO LOGIN -->
+         @if (exibirMensagemUsuarioNaoEncontrado()) {
+            <div class="alerta_vermelho">
+               <i class="fa-solid fa-circle-exclamation"></i>
+               <span class="text">{{ mensagemErroLogin() }}</span>
+            </div>
+         }
+
+      </form>
+
+      <!-- SUPORTE -->
+      <div class="support_box">
+         <span class="support_title">Primeiro acesso? <a routerLink="/register">Clique aqui</a></span>
+      </div>
+
+   </section>
+
+</div>

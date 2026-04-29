@@ -1,0 +1,11 @@
+
+/* --------------------- PADRAO  ---------------------*/
+/* 
+Por enquanto,  os elementos que estao usando:
+- conteudo dos 3 pontinhos
+- cards dos clientes
+*/
+@keyframes surgindo {
+   from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

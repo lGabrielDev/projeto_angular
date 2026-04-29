@@ -1,0 +1,661 @@
+/* ------------- MODAL EXCLUSIVO: CADASTRAR/EDITAR CLIENTE ------------- */
+
+.modal_criar_orcamento {
+
+   /* --- OVERLAY (Fundo Escuro) --- */
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background: rgba(0, 0, 0, 0.5);
+   backdrop-filter: blur(4px);
+   display: none;
+   align-items: center;
+   justify-content: center;
+   z-index: 999;
+
+   /* --- CONTAINER BRANCO --- */
+   .modal_container {
+
+      min-height: 820px;
+      max-height: 820px;
+      width: 100%;
+      max-width: 1200px;
+      background: white;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: none;
+      animation: var(--animacao1);
+      display: flex;
+      flex-direction: column;
+      height: 820px;
+      /* Mantendo seu valor fixo */
+
+
+
+
+      /* Cabeçalho */
+      .modal_header {
+         padding: 24px;
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         border-bottom: 1px solid var(--borda2);
+         background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.92) 100%);
+
+         .icon_novo_cliente {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            i {
+               font-size: 20px;
+               color: var(--purple2);
+            }
+         }
+
+         h2 {
+            font-size: 20px;
+            color: #333;
+            margin: 0;
+         }
+
+         .btn_close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+            transition: 0.2s;
+
+            &:hover {
+               color: #333;
+            }
+         }
+      }
+
+      /* Formulário Scrolável */
+      .modal_form {
+         padding: 24px;
+         display: flex;
+         flex-wrap: wrap;
+         align-content: flex-start;
+         gap: 20px 24px;
+         flex: 1;
+         overflow-y: auto;
+         background:
+            linear-gradient(180deg, rgba(248, 250, 252, 0.42) 0%, rgba(255, 255, 255, 0) 28%);
+
+
+         .form_section {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding: 20px;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 250, 252, 0.94) 100%);
+            box-shadow: none;
+
+            h3 {
+               font-size: 14px;
+               text-transform: uppercase;
+               color: #94a3b8;
+               letter-spacing: 0.08em;
+               margin-bottom: 2px;
+            }
+         }
+
+         .section_primeiros_dados,
+         .section_itens,
+         .section_observacao {
+            width: 100%;
+         }
+
+         .row {
+            display: flex;
+            gap: 16px;
+            position: relative;
+         }
+
+         .input_group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            flex: 1;
+
+            &.flex_1 {
+               flex: 1;
+            }
+
+            &.flex_2 {
+               flex: 2;
+            }
+
+            &.flex_3 {
+               flex: 3;
+            }
+
+            &.flex_4 {
+               flex: 4;
+            }
+
+            &.flex_5 {
+               flex: 5;
+            }
+
+            &.flex_6 {
+               flex: 6;
+            }
+
+            &.flex_7 {
+               flex: 7;
+            }
+
+            &.flex_8 {
+               flex: 8;
+            }
+
+            label {
+               font-size: 12px;
+               font-weight: 600;
+               color: #64748b;
+               letter-spacing: 0.02em;
+            }
+         }
+
+         /* cada input group */
+         .titulo_item {
+            flex: 0 0 620px;
+            max-width: 620px;
+         }
+
+         .section_itens>.row:first-of-type {
+            padding: 0 0 10px 0;
+            margin-bottom: 2px;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+            align-items: center;
+
+            label {
+               font-size: 11px;
+               letter-spacing: 0.08em;
+               text-transform: uppercase;
+               color: #94a3b8;
+            }
+         }
+
+         .input_group.quantidade,
+         .input_group.valor_unit,
+         .input_group.subtotal {
+            text-align: center;
+            flex: 0 0 112px;
+            max-width: 112px;
+
+            input {
+               text-align: center;
+            }
+         }
+
+
+         .nome_cliente {
+            height: 45px;
+            padding: 13px 14px;
+         }
+
+         .section_itens>.row>.input_group.quantidade,
+         .itens .row>.input_group.quantidade {
+            margin-left: auto;
+
+         }
+
+         .input_group.subtotal_valor {
+            display: flex;
+            flex: 0 0 112px;
+            max-width: 112px;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            align-self: flex-start;
+            height: 45px;
+            min-height: 45px;
+            padding: 0;
+            border: 1px solid var(--borda2);
+            border-radius: var(--radius-sm);
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0.9) 0%, rgba(241, 245, 249, 0.96) 100%);
+            margin-top: 0;
+
+            .subtotal {
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               height: 100%;
+               color: var(--font-primary);
+               font-weight: 600;
+               width: 100%;
+               text-align: center;
+            }
+         }
+
+         .itens>.row>.lixeira {
+            position: absolute;
+            top: 16px;
+            right: 410px;
+            transform: none;
+         }
+
+         .itens>.row>.lixeira button.lixeira {
+            position: static;
+         }
+
+         .itens .row {
+            padding: 12px 0 14px;
+            border-radius: 16px;
+            align-items: flex-start;
+         }
+
+         .itens .input_group {
+            justify-content: flex-start;
+         }
+
+         .itens .input_group.quantidade .alerta_vermelho,
+         .itens .input_group.valor_unit .alerta_vermelho {
+
+            min-height: 58px;
+            padding: 10px 8px;
+
+
+            .text {
+               white-space: normal;
+               text-align: center;
+               line-height: 1.25;
+            }
+         }
+
+
+         .adicionar {
+            flex-shrink: 0;
+            align-self: flex-start;
+            margin-left: 16px;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: 1px dashed rgba(102, 106, 242, 0.24);
+            background: linear-gradient(180deg, rgba(248, 247, 255, 0.98) 0%, rgba(239, 238, 255, 0.9) 100%);
+
+            i {
+               color: var(--purple2);
+               font-size: 16px;
+            }
+         }
+
+
+
+
+         /* Mensagens de Erro */
+         .alerta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(229, 57, 53, 0.07);
+
+            i {
+               color: #e53935;
+               font-size: 13px;
+            }
+
+            .error_text {
+               color: #e53935;
+               font-size: 12px;
+               font-weight: 500;
+            }
+         }
+
+         .alerta_vermelho {
+            width: 100%;
+         }
+      }
+
+      /* Rodapé fixo */
+      .modal_footer {
+         margin-top: auto;
+         padding: 20px 24px;
+         background: rgba(255, 255, 255, 0.98);
+         border-top: 1px solid var(--borda2);
+         display: flex;
+         justify-content: flex-end;
+         gap: 12px;
+         flex-shrink: 0;
+
+         button {
+            flex: 1;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+         }
+      }
+   }
+}
+
+/* ---------------- itens ---------------- */
+.itens {
+   display: flex;
+   flex-direction: column;
+   gap: 1px;
+}
+
+.resultado {
+   width: calc(34% - 12px);
+   min-width: 320px;
+   align-self: flex-start;
+   margin-left: auto;
+   display: flex;
+   flex-direction: column;
+   align-items: flex-end;
+
+
+   .conteudo {
+      width: 320px;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.96) 100%);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid var(--borda2);
+      box-shadow: none;
+
+      .row {
+
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 0;
+         position: static;
+
+         label {
+            font-size: 15px;
+            color: #64748b;
+            font-weight: 500;
+         }
+
+         .valor {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--font-primary);
+            text-align: right;
+            width: 140px;
+         }
+
+         .total {
+            font-size: 18px;
+            color: var(--purple2);
+            /* Ou a cor de destaque do seu sistema */
+            font-weight: 700;
+         }
+      }
+   }
+}
+
+.section_observacao {
+   width: 100%;
+
+   textarea {
+      min-height: 130px;
+   }
+}
+
+.section_pagamento {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   width: calc(66% - 12px);
+   min-width: 0;
+
+   .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+   }
+
+   .inputs_pagamento {
+      display: flex;
+      gap: 16px;
+      flex: 1;
+
+      .input_group {
+         flex: 1;
+      }
+   }
+
+   .info_parcela {
+      width: 220px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+
+      label {
+         height: 26px;
+      }
+
+      .display_valor_parcela {
+         height: 45px;
+         display: flex;
+         align-items: center;
+         gap: 8px;
+         background-color: #fcfcfc;
+         padding: 0 12px;
+         border-radius: 12px;
+         border: 1px solid rgba(226, 232, 240, 0.95);
+
+         .de {
+            color: #999;
+            font-size: 14px;
+         }
+
+         .valor {
+            color: var(--purple2);
+            font-size: 17px;
+            font-weight: 700;
+         }
+      }
+   }
+}
+
+
+.section_prazo_entrega {
+   width: calc(34% - 12px);
+   min-width: 320px;
+   align-self: flex-start;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   min-height: 170px;
+
+   .row {
+      justify-content: center;
+      width: 100%;
+
+   }
+
+   .input_prazo {
+
+      max-width: 220px;
+      width: 220px;
+      margin: 0 auto;
+      flex: 0 0 220px;
+      display: flex;
+      justify-self: center;
+      align-items: center;
+
+      label {
+         text-align: center;
+         display: flex;
+         justify-self: center;
+         align-items: center;
+      }
+
+      .wrapper_input {
+         position: relative;
+         display: flex;
+         align-items: center;
+         width: 100%;
+
+
+         input {
+
+
+            text-align: center;
+            display: flex;
+            justify-self: center;
+            align-items: center;
+         }
+
+         .unidade {
+            position: absolute;
+            right: 14px;
+            color: #999;
+            font-size: 14px;
+            font-weight: 500;
+            pointer-events: none;
+         }
+      }
+   }
+}
+
+
+@media (max-width: 1800px) {
+
+   .modal_criar_orcamento {
+
+
+    padding: 8px;
+
+
+      .modal_container {
+         
+         width: 100%;
+
+         height: 100%;
+         min-height: unset;
+         max-height: 100%;
+         margin: auto;
+      }
+
+      .modal_form {
+
+         gap: 20px;
+         overflow-x: hidden;
+         /* Evita que o modal inteiro dance para os lados */
+         padding: 20px;
+      }
+
+
+      .modal_footer {
+         padding: 16px;
+         flex-direction: column;
+
+         button {
+            width: 100%;
+         }
+      }
+
+      /* Faz TODAS as seções ocuparem 100% da largura */
+      .section_primeiros_dados,
+      .section_pagamento,
+      .section_prazo_entrega,
+      .section_observacao,
+      .resultado {
+         width: 100% !important;
+         min-width: 0 !important;
+         margin-left: 0 !important;
+         flex: none !important;
+
+      }
+
+
+
+      /* Ajusta as linhas internas (exceto itens) para coluna */
+      .form_section:not(.section_itens) .row {
+         flex-direction: column !important;
+         gap: 12px;
+      }
+
+      /* --- EXCEÇÃO: SEÇÃO DE ITENS (O seu preferido) --- */
+      .section_itens {
+         width: 100% !important;
+         overflow-x: auto;
+         /* Mantém o scroll horizontal maravilhoso */
+         padding-bottom: 10px;
+
+         .row {
+            display: flex !important;
+            flex-direction: row !important;
+            /* Garante que os itens fiquem na horizontal */
+            min-width: 1100px;
+            /* Largura necessária para os inputs não achatarem */
+         }
+      }
+
+      .section_pagamento {
+         .inputs_pagamento {
+            flex-direction: column;
+            width: 100%;
+         }
+
+         .info_parcela {
+            width: 100%;
+         }
+
+         .row {
+            flex-direction: column !important;
+            width: 100%;
+         }
+      }
+
+      .section_prazo_entrega {
+         .input_prazo {
+            max-width: 100%;
+            width: 100%;
+            flex: 1;
+         }
+
+         .wrapper_input {
+            width: 100%;
+         }
+      }
+
+      .resultado {
+
+         overflow: auto;
+         align-items: stretch !important;
+         /* CORREÇÃO 1: Reseta o alinhamento que vinha do desktop */
+
+         .conteudo {
+            width: 100% !important;
+            max-width: 100%;
+            box-sizing: border-box !important;
+            /* CORREÇÃO 2: Trava o padding para dentro, impedindo o corte */
+         }
+
+         .row {
+            flex-direction: row !important;
+            /* Aqui mantém row para Label e Valor ficarem nas pontas */
+         }
+      }
+
+      /* Ajuste do card de total para ocupar a largura toda na vertical */
+
+
+
+
+   }
+}

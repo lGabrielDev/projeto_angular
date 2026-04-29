@@ -1,0 +1,209 @@
+/* ------------------------- GERAL  -------------------------*/
+
+/* Reset básico */
+button {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   appearance: none;
+   background-color: transparent;
+   border: 1px solid transparent;
+   cursor: pointer;
+   padding: 0;
+   width: 42px;
+   height: 42px;
+   border-radius: var(--radius-sm);
+   position: relative;
+}
+
+
+/* desabilitado */
+.disabled,
+.button_disabled,
+button:disabled {
+   background-color: var(--background-desabilitado) !important;
+   color: #94a3b8 !important;
+   cursor: not-allowed !important;
+   border: none !important;
+   box-shadow: none !important;
+   transform: none !important;
+
+
+   i {
+      color: var(--color-desabilitado)
+   }
+}
+
+
+
+
+
+/* botoes normais */
+.btn_primario {
+   background: var(--purple2);
+   color: white;
+   box-shadow: none;
+
+   &:hover {
+      background: #595de9;
+      transform: translateY(-1px);
+   }
+}
+
+
+.btn_close {
+   background: none;
+   border: none;
+   font-size: 20px;
+   color: #999;
+   cursor: pointer;
+
+
+   &:hover {
+      color: #333;
+
+      i {
+         font-size: 22px;
+      }
+   }
+}
+
+
+.btn_limpar {
+   background: white;
+   border: 1px solid var(--borda2);
+   color: var(--font-secondary);
+
+   &:hover {
+      background: #f9f9f9;
+   }
+}
+
+.btn_cancelar {
+   background: white;
+   border: 1px solid var(--borda2);
+   color: var(--font-secondary);
+
+   &:hover {
+      background: #f9f9f9;
+   }
+}
+
+
+.btn_deletar {
+   background-color: var(--red1);
+   color: white;
+   border: none;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+
+   &:hover {
+      background-color: #d93f3b;
+      transform: translateY(-1px);
+   }
+}
+
+/* ------------------------- novo  -------------------------*/
+
+/* adicionar e lixeira */
+button.lixeira:hover,
+button.adicionar:hover {
+   background-color: var(--purple5);
+   transform: translateY(-2px);
+   border-color: rgba(102, 106, 242, 0.12);
+}
+
+
+/* --- Limpar e PDF ---*/
+button.gerar_pdf,
+button.limpar {
+   color: var(--grey1);
+   transition: all 0.3s ease;
+}
+
+button.gerar_pdf:hover,
+button.limpar:hover {
+   background-color: var(--purple5);
+   transform: translateY(-2px);
+}
+
+
+button.limpar {
+   background-color: var(--purple3);
+}
+
+
+
+
+
+
+
+
+/* ------------------------- cliente  -------------------------*/
+.whatsapp {
+
+   display: flex;
+   align-items: center;
+   position: relative;
+   background: var(--verde-whatsapp);
+   color: var(--card);
+
+   i {
+      color: var(--card);
+      position: absolute;
+      font-size: 20px;
+      left: 17px;
+   }
+
+   &:hover {
+      background: #11b964;
+   }
+}
+
+/* ------------------------- oracmentos -------------------------*/
+
+/* adicionar item */
+.adicionar_item_container {
+   display: flex;
+   justify-content: center;
+   /* Centraliza o botão horizontalmente */
+   width: 100%;
+   margin-top: 16px;
+   /* Espaço após a última linha de itens */
+
+   .btn_adicionar_item {
+      background-color: var(--background-secao);
+      /* Cor suave de fundo ou branco */
+      border: 2px dashed #ddd;
+      /* Borda tracejada para indicar ação */
+      color: var(--purple2);
+      /* Cor do ícone */
+
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      /* Faz o botão circular */
+
+      font-size: 20px;
+      /* Tamanho do ícone Plus */
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+         background-color: #f1f1f1;
+         border-color: #ccc;
+         transform: scale(1.05);
+         /* Pequeno efeito de zoom */
+      }
+
+      &:active {
+         transform: scale(0.95);
+      }
+   }
+}

@@ -1,0 +1,921 @@
+<div class="wrapper">
+
+   <!-- alerta criado com sucesso! -->
+   @if(exibirAlertaSucesso()){
+   <div class="alerta_verde alerta_clientes">
+      <i class="fa-solid fa-circle-check"></i>
+      <span class="text">
+         {{mensagemSucesso()}}
+
+      </span>
+   </div>
+   }
+
+   <!-- loading -->
+   @if(paginaCarregando()){
+   <div class="loader">
+      <div class="spinner-circle"></div>
+      <span [class.esconder_elemento]="versaoMobileAtiva()">Carregando...</span>
+   </div>
+   }
+
+
+
+   <app-cabecalho-component></app-cabecalho-component>
+
+   <!-- barra de filtros -->
+   <div class="barra_filtros_geral section">
+
+      <div class="busca filtro_titulo">
+         <i class="fa-solid fa-magnifying-glass"></i>
+         <input type="text" placeholder="Buscar orçamento por título..."
+            [formControl]="filtroPesquisaPorTituloOrcamento">
+      </div>
+
+      <div class="busca filtro_cliente">
+         <i class="fa-solid fa-magnifying-glass"></i>
+         <input type="text" placeholder="Buscar por cliente..." [formControl]="filtroPesquisaPorNomeCliente">
+      </div>
+
+      <div class="filtros_selecao">
+
+         <select [formControl]="filtroStatus">
+            <option value="">Todos</option>
+            <option value="aguardando">Aguardando</option>
+            <option value="aprovado">Aprovado</option>
+            <option value="recusado">Recusado</option>
+
+         </select>
+      </div>
+
+
+
+      <!-- 
+      colocado a logica de criacao de orcamento na pagina de clientes
+      Assim, o usuario nao precisa passando #id do cliente. 
+      Fica muito mais simples 
+      -->
+
+
+
+      <!-- <button class="btn_adicionar" (click)="abrirModalCriarOrcamento()">
+         <i class="fa-solid fa-plus"></i>
+      </button> -->
+
+
+   </div>
+
+   <!-- conteudo -->
+   <div class="conteudo section" #elementoQueContemScrollHorizontalDosOrcamentos>
+
+      <table>
+
+         <thead class="section">
+
+            <tr>
+               <!-- id -->
+               <th class="th-id campo_com_sort">
+                  #Número
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'id',
+                     'fa-arrow-down': campoParaOrdenar() == 'id' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'id' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('id')">
+                  </i>
+
+
+               </th>
+
+               <!-- status -->
+               <th class="th-status">
+                  status
+
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'status',
+                     'fa-arrow-down': campoParaOrdenar() == 'status' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'status' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('status')">
+                  </i>
+
+
+               </th>
+
+
+               <!-- tipo do servico -->
+               <th class="th-tipo-servico">
+                  <span>Tipo do serviço</span>
+
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'tipoServico',
+                     'fa-arrow-down': campoParaOrdenar() == 'tipoServico' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'tipoServico' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('tipoServico')">
+                  </i>
+
+               </th>
+
+
+
+
+               <!-- motivo cancelamento -->
+               <th class="th-motivo-cancelamento">
+                  Motivo cancelamento
+
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'motivoCancelamento',
+                     'fa-arrow-down': campoParaOrdenar() == 'motivoCancelamento' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'motivoCancelamento' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('motivoCancelamento')">
+                  </i>
+
+               </th>
+
+               <!-- titulo -->
+               <th class="th-titulo">Título</th>
+
+
+
+               <!-- cliente -->
+               <th class="th-cliente">Cliente</th>
+
+
+               <!-- data de criacao -->
+               <th class="col-data campo_com_sort">
+                  Data de criação
+
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'data',
+                     'fa-arrow-down': campoParaOrdenar() == 'data' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'data' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('data')">
+                  </i>
+               </th>
+
+               <!-- data de criacao -->
+               <th class="col-data campo_com_sort">
+                  Data de aprovação
+
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'dataAprovacao',
+                     'fa-arrow-down': campoParaOrdenar() == 'dataAprovacao' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'dataAprovacao' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('dataAprovacao')">
+                  </i>
+               </th>
+
+
+
+               <!-- quantidade itens -->
+               <th class="col-itens campo_com_sort">
+                  itens
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'quantidadeItens',
+                     'fa-arrow-down': campoParaOrdenar() == 'quantidadeItens' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'quantidadeItens' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('quantidadeItens')">
+                  </i>
+               </th>
+
+
+               <!-- subtotal -->
+               <th class=" campo_com_sort">
+                  Valor Cheio
+
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'subtotal',
+                     'fa-arrow-down': campoParaOrdenar() == 'subtotal' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'subtotal' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('subtotal')">
+                  </i>
+
+               </th>
+
+
+               <!-- desconto -->
+               <th class="campo_com_sort">
+                  Desconto
+
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'desconto',
+                     'fa-arrow-down': campoParaOrdenar() == 'desconto' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'desconto' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('desconto')">
+                  </i>
+
+               </th>
+
+
+               <!-- total -->
+               <th class="campo_com_sort">
+                  Total
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'total',
+                     'fa-arrow-down': campoParaOrdenar() == 'total' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'total' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('total')">
+                  </i>
+               </th>
+
+               <!-- sinal -->
+               <th class="campo_com_sort">
+                  Sinal
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'sinal',
+                     'fa-arrow-down': campoParaOrdenar() == 'sinal' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'sinal' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('sinal')">
+                  </i>
+               </th>
+
+               <!-- parcelas -->
+               <th class="">Parcelas</th>
+
+               <!-- valor parcela -->
+               <th class="">Valor Parcela</th>
+
+
+               <!-- prazo -->
+               <th class="campo_com_sort">
+                  Prazo
+                  <i class="fa-solid" [ngClass]="{
+                     'fa-sort': campoParaOrdenar() !== 'prazoEntrega',
+                     'fa-arrow-down': campoParaOrdenar() == 'prazoEntrega' && ascOuDesc() == 'DESC',
+                     'fa-arrow-up': campoParaOrdenar() == 'prazoEntrega' && ascOuDesc() == 'ASC'
+                     }" (click)="ordenar('prazoEntrega')">
+                  </i>
+               </th>
+
+
+               <!-- acoes -->
+               <th class="th-acoes">Ações</th>
+            </tr>
+
+         </thead>
+
+         <tbody>
+
+
+            <!-- percorremos todos os orcamentos -->
+            @for (orcamento of orcamentosDaPaginaAtual(); track orcamento.id){
+
+            <tr [class.linha-alterada]="orcamentoDestacado() === orcamento.id"
+               (click)="orcamentoDestacado.set(orcamentoDestacado() === orcamento.id ? null : orcamento.id)">
+
+
+               <!-- id -->
+               <td class="td-id">{{orcamento.numeroOrcamento}}</td>
+
+               <!-- status -->
+               <td class="td-status">
+                  <span class="badge" [class.aguardando]="orcamento.status === 'aguardando' "
+                     [class.aprovado]="orcamento.status === 'aprovado' "
+                     [class.recusado]="orcamento.status === 'recusado' ">{{orcamento.status}}</span>
+               </td>
+
+
+               <!-- tipo servico -->
+               <td class="td-tipo-servico">{{orcamento.tipoServicoStringBonitinha}}</td>
+
+
+               <!-- motivo cancelamento -->
+               <td class="td-motivo-cancelamento">{{orcamento.motivoCancelamentoStringBonitinha}}</td>
+
+
+               <!-- titulo -->
+               <td class="td-titulo">{{orcamento.titulo}}</td>
+
+
+               <!-- nome do cliente -->
+               <td class="td-cliente">
+                  <span title="{{orcamento.clienteId}}"
+                     (click)="irParaPaginaDeClientesComEsseClienteEspecifico(orcamento.clienteId)">{{orcamento.nomeCliente}}</span>
+               </td>
+
+
+               <!-- data de criacao -->
+               <td>{{ orcamento.data | date:'dd/MMMM/yyyy'}}</td>
+
+               <!-- data de aprovacao -->
+               <td>{{ orcamento.dataAprovacao | date:'dd/MMMM/yyyy'}}</td>
+
+
+
+
+
+               <!-- quantidade itens -->
+               <td>{{orcamento.quantidadeItens}}</td>
+               <!-- subtotal - valor cheio -->
+               <td>{{ orcamento.subtotal | currency:'BRL':'symbol':'1.2-2' }}</td>
+               <!-- desconto -->
+               <td>{{ orcamento.desconto | currency:'BRL':'symbol':'1.2-2' }}</td>
+               <!-- total -->
+               <td>{{ orcamento.total | currency:'BRL':'symbol':'1.2-2' }}</td>
+               <!-- sinal -->
+               <td>{{ orcamento.sinal | currency:'BRL':'symbol':'1.2-2' }}</td>
+               <!-- quantidade de parcelas -->
+               <td>{{ orcamento.parcelas}}</td>
+               <!-- total -->
+               <td>{{ orcamento.valorParcela | currency:'BRL':'symbol':'1.2-2' }}</td>
+               <!-- prazo entrega -->
+               <td>{{ orcamento.prazo_entrega}}</td>
+               <!-- acoes -->
+               <td class="td-acoes">
+
+                  <div class="wrapper">
+                     <button class="pontinhos" (click)="abrirConteudo3Pontinhos($event, orcamento)">
+                        <i class="fa-solid fa-ellipsis "></i>
+                     </button>
+
+                  </div>
+
+
+                  <!-- conteudo dos 3 pontinhos -->
+                  @if(exibirConteudo3Pontinhos() && orcamentoSelecionado()?.id == orcamento.id){
+                  <div class="conteudo_tres_pontinhos">
+
+
+                     @if(orcamento.status == 'aguardando'){
+
+                     <!-- aprovar ou cancelar orcamento -->
+                     <div class="opcoes1">
+                        <button class="btn_acao edit" title="Aprovar" (click)="aprovarOrcamento()">
+                           <i class="fa-regular fa-thumbs-up"></i>
+                        </button>
+
+                        <button class="btn_acao edit" title="Recusar" (click)="abrirModalInformarMotivoCancelamento()">
+                           <i class="fa-solid fa-ban"></i>
+                        </button>
+
+                     </div>
+
+
+                     <hr>
+                     }
+
+                     <!--  olhinho, edit, delete -->
+                     <div class="opcoes2">
+
+                        <button class="btn_acao edit" title="Visualizar" (click)="visualizarPDF(orcamento)">
+                           <i class="fa-solid fa-eye"></i>
+                        </button>
+
+
+                        <!-- depois de mudar o status do orcamento, nao eh possivel alterar ou deletar esse orcamento  -->
+                        @if(orcamento.status == 'aguardando'){
+
+                        <button class="btn_acao edit" title="Alterar" (click)="abrirModalEditarOrcamento(orcamento)">
+                           <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+
+                        <button class="btn_acao delete" title="Deletar" (click)="abrirModalConfirmarDelete()">
+                           <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                        }
+
+
+                     </div>
+
+
+
+                  </div>
+                  }
+
+               </td>
+
+
+            </tr>
+            }
+
+
+
+
+         </tbody>
+
+      </table>
+
+   </div>
+
+
+   <!-- paginacao -->
+   <div class="paginacao section">
+      <div class="info_paginas">
+         Mostrando <b> {{idDoPrimeiroOrcamentoDaPaginaAtual}}-{{idDoUltimoOrcamentoDaPaginaAtual}}</b> de
+         <b>{{totalOrcamentos()}}</b> orçamentos
+      </div>
+
+      <div class="controles">
+         <button (click)="paginaAnterior()" [disabled]="paginaAtual() === 0">
+            <i class="fa-solid fa-chevron-left"></i>
+         </button>
+
+         <!-- <div class="numeros">
+               <button class="num active">1</button>
+               <button class="num">2</button>
+               <button class="num">3</button>
+               <span class="ellipsis">...</span>
+               <button class="num">11</button>
+            </div> -->
+
+         <button (click)="proximaPagina()" [disabled]="paginaAtual() + 1 >= totalPaginas()">
+            <i class="fa-solid fa-chevron-right"></i>
+         </button>
+      </div>
+   </div>
+
+
+</div>
+
+
+<!-- modal para criar orcamento -->
+<div class="modal_criar_orcamento" [class.exibir_modal]="exibirModalAdicionarOrcamento()">
+
+   <div class="modal_container">
+
+      <div class="modal_header">
+
+         <div class="icon_novo_cliente">
+            <i class="fa-solid fa-file-circle-plus"></i>
+
+            @if(modoEditarAtivado()){
+            <h2>Orçamento #{{ orcamentoSelecionado().numeroOrcamento}}</h2>
+            }
+            @else{
+            <h2>Novo Orçamento #{{ idDoProximoOrcamento()}}</h2>
+            }
+
+         </div>
+
+         <!-- X cancelar -->
+         <button class="btn_close" (click)="fecharModalCriarOrcamento()"><i class="fa-solid fa-xmark"></i></button>
+
+      </div>
+
+      <form class="modal_form" #formularioElement [formGroup]="formularioInsano" [class.bloquear_formulario]="loading()"
+         autocomplete="off">
+
+         <!-- primeiros dados -->
+         <div class="form_section section_primeiros_dados">
+            <h3>Primeiros dados</h3>
+
+            <div class="row">
+
+               <!-- cliente id -->
+               <div class="input_group flex_2">
+
+                  <label>{{idClienteNaoPodeSerAlterado()? 'Nome do Cliente' : 'Cliente #ID' }} </label>
+
+
+                  @if(idClienteNaoPodeSerAlterado()) {
+                  <p class="nome_cliente">{{ orcamentoSelecionado()?.nomeCliente ?? 'Cliente não informado' }}</p>
+                  }
+                  @else {
+                  <input type="text" id="cliente" formControlName="cliente" (blur)="buscarClientePorId()"
+                     (focus)="clienteIdNaoExiste.set(true)" autocomplete="none">
+                  }
+
+
+
+
+                  @if(exibirMensagemErro('cliente')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{getMensagemErro('cliente')}}</span>
+                  </div>
+                  }
+
+
+               </div>
+
+               <!-- title -->
+               <div class="input_group flex_2">
+                  <label>Titulo</label>
+                  <input type="text" id="titulo" formControlName="titulo" autocomplete="none">
+
+
+                  @if(exibirMensagemErro('titulo')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{getMensagemErro('titulo')}}</span>
+                  </div>
+                  }
+
+
+               </div>
+
+
+               <!-- tipo do serviço -->
+               <div class="input_group flex_2">
+                  <label>Tipo do serviço</label>
+
+                  <select id="tipoServico" formControlName="tipoServico">
+                     <option value="">Selecione o tipo</option>
+                     @for (tipo of tiposServico; track $index) {
+                     <option [value]="tipo.valueParaSalvarNoBanco">{{tipo.label}}</option>
+                     }
+                  </select>
+
+
+
+                  @if(exibirMensagemErro('tipoServico')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{getMensagemErro('tipoServico')}}</span>
+                  </div>
+                  }
+
+
+
+
+
+               </div>
+
+            </div>
+
+
+         </div>
+
+         <!-- section dos itens -->
+         <div class="form_section section_itens">
+
+            <h3>Itens</h3>
+
+
+            <!-- meio que o cabecalho -->
+            <div class="row">
+
+               <div class="input_group flex_6 titulo_item">
+                  <label>Title do item</label>
+               </div>
+
+               <div class="input_group flex_1 quantidade">
+                  <label>Quantidade</label>
+               </div>
+
+               <div class="input_group flex_1 valor_unit">
+                  <label>valor unit</label>
+               </div>
+
+               <div class="input_group flex_1 subtotal">
+                  <label>Subtotal</label>
+               </div>
+
+            </div>
+
+
+            <!-- itens -->
+            <div class="itens" formArrayName="itens">
+
+               @for (formularioDosItensFormGroup of itensFormulario; track formularioDosItensFormGroup ){
+               <div class="row" [formGroupName]="$index">
+
+                  <!-- lixeira -->
+                  <div class="lixeira">
+                     <button class="lixeira" type="button" (click)="removerItem($index)">
+                        <i class="fa-solid fa-trash"></i>
+                     </button>
+                  </div>
+
+
+                  <!-- title do item -->
+                  <div class="input_group flex_6 titulo_item ">
+                     <input class="label_input" placeholder="Reforma de movel..." type="text" id="titulo_item"
+                        formControlName="titulo_item" autocomplete="none">
+
+
+
+
+                     @if(exibirMensagemErroItem('titulo_item', $index)){
+                     <div class="alerta_vermelho">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span class="text">{{getMensagemErroItem('titulo_item', $index)}}</span>
+                     </div>
+                     }
+
+
+
+
+
+
+
+                  </div>
+
+                  <!-- quant -->
+                  <div class="input_group flex_1 quantidade">
+                     <input id="quantidade" type="number" class="quantidade" formControlName="quantidade"
+                        (input)="limitarQuantidadeDeDigitos('quantidade', $event.target.value, 2, $index)"
+                        autocomplete="none">
+
+
+                     @if(exibirMensagemErroItem('quantidade', $index)){
+                     <div class="alerta_vermelho">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span class="text">{{getMensagemErroItem('quantidade', $index)}}</span>
+                     </div>
+                     }
+
+                  </div>
+
+                  <!-- valor unit -->
+                  <div class="input_group flex_1 valor_unit">
+                     <input type="number" class="valor_unit" formControlName="valor_unit"
+                        (input)="limitarQuantidadeDeDigitos('valor_unit', $event.target.value, 5, $index)"
+                        autocomplete="none">
+
+
+
+                     @if(exibirMensagemErroItem('valor_unit', $index)){
+                     <div class="alerta_vermelho">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span class="text">{{getMensagemErroItem('valor_unit', $index)}}</span>
+                     </div>
+                     }
+                  </div>
+
+
+                  <!-- subtotal  -->
+                  <div class="input_group flex_1 subtotal_valor">
+
+                     <p class="subtotal">{{orcamento.itens[$index].getSubtotal() |
+                        currency:'BRL':'symbol':'1.2-2'}}</p>
+                  </div>
+
+               </div>
+
+
+               }
+
+
+
+
+
+            </div>
+
+
+
+
+
+
+
+         </div>
+
+
+         @if(exibirMensagem0Itens){
+         <div class="alerta_vermelho">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span class="text">Adicione pelo menos 1 item</span>
+         </div>
+         }
+
+         <!-- adicionar -->
+         <button class="adicionar" type="button" (click)="adicionarItem()">
+
+            <i class="fa-solid fa-plus"></i>
+
+         </button>
+
+
+         <!-- resultado -->
+         <div class="resultado">
+            <div class="conteudo">
+
+               <div class="row">
+                  <label>Subtotal</label>
+                  <p class="valor">{{orcamento.getSubtotal() | currency:'BRL'}}</p>
+               </div>
+
+               <div class="row">
+                  <label>% Desconto</label>
+                  <input type="number" class="valor" formControlName="desconto" placeholder="R$ 0,00"
+                     autocomplete="none">
+               </div>
+
+               <div class="row">
+                  <label>Total</label>
+                  <p class="valor total">{{orcamento.getTotal() | currency:'BRL'}}</p>
+               </div>
+
+            </div>
+         </div>
+
+
+         <!-- observacao -->
+         <div class="form_section section_observacao">
+            <h3>Observação</h3>
+            <div class="row">
+               <div class="input_group flex_1">
+                  <textarea id="observacao" formControlName="observacao"
+                     placeholder="Digite aqui observações técnicas, prazos ou condições de pagamento..."
+                     autocomplete="none">
+                  </textarea>
+
+                  @if(exibirMensagemErro('observacao')){
+                  <div class="alerta_vermelho">
+                     <i class="fa-solid fa-circle-exclamation"></i>
+                     <span class="text">{{getMensagemErro('observacao')}}</span>
+                  </div>
+                  }
+               </div>
+            </div>
+         </div>
+
+         <!-- sinal e parcelas -->
+         <div class="form_section section_pagamento">
+            <h3>Pagamento</h3>
+
+            <div class="row">
+               <div class="inputs_pagamento">
+                  <div class="input_group">
+                     <label for="sinal">Sinal (R$)</label>
+                     <input type="number" id="sinal" formControlName="sinal"
+                        (input)="limitarQuantidadeDeDigitos('sinal', $event.target.value, 5)" autocomplete="none">
+
+                     @if(exibirMensagemErro('sinal')){
+                     <div class="alerta_vermelho">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span class="text">{{getMensagemErro('sinal')}}</span>
+                     </div>
+                     }
+                  </div>
+
+                  <div class="input_group">
+                     <label for="parcela">Parcelas</label>
+                     <input class="sem_setinhas" type="number" id="parcela" formControlName="parcelas"
+                        (input)="limitarQuantidadeDeDigitos('parcelas', $event.target.value, 2)" autocomplete="none">
+
+                     @if(exibirMensagemErro('parcelas')){
+                     <div class="alerta_vermelho">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span class="text">{{getMensagemErro('parcelas')}}</span>
+                     </div>
+                     }
+                  </div>
+               </div>
+
+               <div class="info_parcela">
+                  @if(exibirMensagemParcelas()){
+                  <label>&nbsp;</label>
+                  <div class="display_valor_parcela">
+                     <span class="de">de </span>
+                     <span class="valor">{{orcamento.getValorParcela() | currency:'BRL'}}</span>
+                  </div> }
+               </div>
+            </div>
+
+         </div>
+
+
+         <!-- prazo entrega -->
+         <div class="form_section section_prazo_entrega">
+            <h3>Prazo</h3>
+
+            <div class="row">
+               <div class="input_group input_prazo">
+                  <label for="prazo_entrega">Prazo de entrega</label>
+
+                  <div class="wrapper_input">
+                     <input type="number" id="prazo_entrega" formControlName="prazo_entrega" placeholder="0"
+                        (input)="limitarQuantidadeDeDigitos('prazo_entrega', $event.target.value, 3)"
+                        autocomplete="none">
+
+
+                  </div>
+
+               </div>
+            </div>
+         </div>
+
+
+      </form>
+
+
+      <!-- limpar e adicionar -->
+      <div class="modal_footer">
+
+         <button class="btn_limpar" (click)="limparFormulario()" [class.button_disabled]="loading()">Limpar</button>
+
+
+         <button class="btn_primario" type="submit" (click)="modoEditarAtivado()? editarOrcamento() : criarOrcamento()"
+            [class.button_disabled]="formularioInsano.invalid || !temItens || loading() || clienteIdNaoExiste() ">{{modoEditarAtivado()
+            ? 'Editar' : 'Cadastrar' }} </button>
+
+         <!-- loading -->
+         <div class="container_loader">
+            @if(loading()) {
+            <div class="loading"></div>
+            }
+         </div>
+
+
+      </div>
+
+
+   </div>
+
+
+</div>
+
+
+<!-- modal confirmar delete -->
+<div class="modal_confirmar_delete" [class.exibir_modal]="exibirModalConfirmarDelete()">
+
+   <div class="modal_container">
+
+      <div class="modal_header">
+
+         <h2>Excluir Orçamento #{{orcamentoSelecionado()?.numeroOrcamento}}</h2>
+
+
+         <button class="btn_close" (click)="fecharModalConfirmarDelete()">
+            <i class="fa-solid fa-xmark"></i>
+         </button>
+
+      </div>
+
+      <div class="modal_content_confirm">
+
+         <p>
+            Tem certeza que deseja excluir o orçamento ?
+         </p>
+         <p>Todos os pedidos desse orçamento também vão ser deletados.</p>
+
+
+
+      </div>
+
+      <div class="footer_confirm">
+
+
+         <div class="buttons">
+
+            <button type="button" class="btn_cancelar" (click)="fecharModalConfirmarDelete()">
+               Cancelar
+            </button>
+
+            <button type="button" class="btn_deletar" (click)="deletarOrcamento()">
+               Confirmar
+            </button>
+
+         </div>
+
+      </div>
+
+   </div>
+
+</div>
+
+
+<!-- modal cancelar orcamento -->
+<div class="modal_cancelar_orcamento" [class.exibir_modal]="exibirModalConfirmCancelamento()">
+
+   <div class="modal_container">
+
+      <div class="modal_header">
+
+         <h2>Cancelar Orçamento #{{orcamentoSelecionado()?.numeroOrcamento}} </h2>
+
+         <button class="btn_close" (click)="fecharModalInformarMotivoCancelamento()">
+            <i class="fa-solid fa-xmark"></i>
+         </button>
+
+      </div>
+
+      <div class="modal_content">
+
+
+
+
+         <div class="input_group">
+            <label for="motivoCancelamento">Motivo do cancelamento</label>
+
+            <select id="motivoCancelamento" [formControl]="formControlmotivoCancelamento">
+
+               <option value="">Informe o motivo</option>
+               @for (motivoCancelamento of motivosCancelamento; track $index) {
+               <option [value]="motivoCancelamento.valueParaSalvarNoBanco">{{motivoCancelamento.label}}</option>
+               }
+
+            </select>
+
+         </div>
+
+      </div>
+
+      <div class="footer_confirm">
+
+         <div class="buttons">
+
+            <button type="button" class="btn_cancelar" (click)="fecharModalInformarMotivoCancelamento()">
+               Cancelar
+            </button>
+
+            <button type="button" class="btn_deletar" (click)="reprovarOrcamento()">
+               Confirmar
+            </button>
+
+         </div>
+
+      </div>
+
+   </div>
+
+</div>

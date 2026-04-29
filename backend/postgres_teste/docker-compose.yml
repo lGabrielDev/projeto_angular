@@ -1,0 +1,22 @@
+services:
+  postgres_service:
+    image: postgres:16
+    container_name: container_postgres
+    environment:
+      POSTGRES_USER: biel
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: banco
+    ports:
+      - "5432:5432"
+    volumes: 
+      - volume_projeto_padrao:/var/lib/postgresql/data
+    networks:
+      - minha-rede-insana
+      
+volumes:
+  volume_projeto_padrao:
+    external: true
+
+networks:
+  minha-rede-insana:
+    external: true
